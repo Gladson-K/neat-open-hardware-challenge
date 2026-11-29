@@ -1,0 +1,5 @@
+# Python packages of the challenge (data preparation, training of the examples, scoring). The versions are pinned: the
+# regeneration check compares trained parameters bit for bit, and float results can change between library versions.
+numpy==1.26.4
+h5py==3.16.0
+torch==2.2.2

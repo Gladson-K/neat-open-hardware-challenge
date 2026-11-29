@@ -1,0 +1,19 @@
+{
+ "affine": {
+  "x": [
+   0.00010408713933046307,
+   0.01634816806067496
+  ],
+  "y": [
+   4.420987098832001e-05,
+   -0.016896972347275163
+  ]
+ },
+ "H": 96,
+ "ns": 80,
+ "theta": 256,
+ "k1": 4,
+ "k2": 4,
+ "recurrent": true,
+ "memory": "sram input weights of the first NS neurons, hardwired rest, latch read-out"
+}

@@ -1,0 +1,59 @@
+{
+ "team": "alternative baseline",
+ "design": "recurrent SNN 96-96-2, input weights of 80 neurons in SRAM22, latch read-out",
+ "category": "one netlist: hardwired weights + SRAM22 + latches",
+ "rtl": [
+  "rtl/neat_decoder.v",
+  "rtl/neat_clkgate.v"
+ ],
+ "clock_period_ns": 200,
+ "utilisation_pct": 20,
+ "macros": {
+  "sram22_2048x32m8w8": [
+   "u_mem"
+  ]
+ },
+ "sessions": {
+  "indy_20160622_01": {
+   "affine": {
+    "x": [
+     0.00010408713933046307,
+     0.01634816806067496
+    ],
+    "y": [
+     4.420987098832001e-05,
+     -0.016896972347275163
+    ]
+   }
+  },
+  "indy_20160630_01": {
+   "affine": {
+    "x": [
+     0.00012616454681555964,
+     0.005836336304905432
+    ],
+    "y": [
+     0.00011116305553065219,
+     0.027575197638512794
+    ]
+   }
+  },
+  "indy_20170131_02": {
+   "affine": {
+    "x": [
+     9.709432414088323e-05,
+     -0.030915426862755613
+    ],
+    "y": [
+     7.899368684397001e-05,
+     -0.006273831723391021
+    ]
+   }
+  }
+ },
+ "pipeline": {
+  "train": "pipeline/run_pipeline.sh train {data_dir}",
+  "generate": "pipeline/run_pipeline.sh generate {session}"
+ },
+ "notes": "Recurrent int8 SNN 96-96-2, split input layer (80 neurons' input weights per session in one SRAM22 block, the rest hardwired), latch read-out, 14/16-bit state. One hidden layer of 96 recurrent LIF neurons. The input weights of neurons 0..79 are per session, in one SRAM22 block (96 channels x 20 words, 94 % of the block); the input weights of neurons 80..95 and all recurrent weights are shared and hardwired (one ROM column module per neuron); the bias row and W2 are per session, in latches; the host applies the affine read-out. Per event, the channel's row is assembled from the ROM (one cycle) and the SRAM (20 words, one per cycle): about 12 + 22 x events + 2 x hidden spikes clock cycles per bin at 5 MHz. Training: about four minutes on the CPU, 8 threads."
+}

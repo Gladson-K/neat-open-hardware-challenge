@@ -1,0 +1,22 @@
+# downloaded and generated data (data/download.sh, data/make_all.sh)
+data/raw
+data/prepared
+data/sandbox
+data/streams
+# outputs of the scripts: evaluations, runs, logs, waveforms
+work/
+runs/
+logs/
+*.vcd
+*.vvp
+*.fst
+# the settings of one machine (env/env.sh)
+env/local.sh
+# Python
+.venv
+__pycache__/
+*.pyc
+# built and fetched tools: the toggle counter (flow/gls.sh builds it) and the macro layouts (flow/macros/fetch.sh)
+flow/tools/vcd_toggles
+flow/macros/*/*.gds
+flow/macros/*/*.gds.part

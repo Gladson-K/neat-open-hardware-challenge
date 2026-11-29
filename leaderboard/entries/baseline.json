@@ -1,0 +1,47 @@
+{
+ "id": "baseline",
+ "team": "baseline",
+ "members": [],
+ "repository": "https://github.com/neat-symposium/neat-bmi-challenge/tree/main/submissions/baseline",
+ "commit": null,
+ "folder": "submissions/baseline",
+ "organisers": true,
+ "baseline": true,
+ "received": "2026-11-27",
+ "evaluated": "2026-11-28",
+ "design": "recurrent SNN 96-256-2, hardwired hidden layers, read-out in flip-flops",
+ "clock_period_ns": 200,
+ "score_r2_mean": 0.7259031368378607,
+ "p_avg_uW_mean": 5.987729393492638,
+ "cells": 260276,
+ "cell_area_um2": 1893100,
+ "die_area_um2": 7127000,
+ "utilisation_pct": 20,
+ "eligible": true,
+ "problems": [],
+ "regeneration": {
+  "indy_20160622_01": "identical",
+  "indy_20160630_01": "identical",
+  "indy_20170131_02": "identical"
+ },
+ "regenerated_copy_evaluated": false,
+ "no_record": null,
+ "sessions": {
+  "indy_20160622_01": {
+   "r2": 0.7635901129855694,
+   "p_avg_uW": 7.148245577832074,
+   "e_bin_nJ": 28.592982311328296
+  },
+  "indy_20160630_01": {
+   "r2": 0.6387408978025113,
+   "p_avg_uW": 5.348132964207685,
+   "e_bin_nJ": 21.39253185683074
+  },
+  "indy_20170131_02": {
+   "r2": 0.775378399725501,
+   "p_avg_uW": 5.466809638438156,
+   "e_bin_nJ": 21.867238553752625
+  }
+ },
+ "challenge_commit": "v1.0"
+}

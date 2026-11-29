@@ -1,0 +1,47 @@
+{
+ "id": "alternative_baseline",
+ "team": "alternative baseline",
+ "members": [],
+ "repository": "https://github.com/neat-symposium/neat-bmi-challenge/tree/main/submissions/alternative_baseline",
+ "commit": null,
+ "folder": "submissions/alternative_baseline",
+ "organisers": true,
+ "baseline": false,
+ "received": "2026-11-27",
+ "evaluated": "2026-11-27",
+ "design": "recurrent SNN 96-96-2, input weights of 80 neurons in SRAM22, latch read-out",
+ "clock_period_ns": 200,
+ "score_r2_mean": 0.648942611329193,
+ "p_avg_uW_mean": 7.587348100876504,
+ "cells": 61831,
+ "cell_area_um2": 516955,
+ "die_area_um2": 2983000,
+ "utilisation_pct": 20,
+ "eligible": true,
+ "problems": [],
+ "regeneration": {
+  "indy_20160622_01": "identical",
+  "indy_20160630_01": "identical",
+  "indy_20170131_02": "identical"
+ },
+ "regenerated_copy_evaluated": false,
+ "no_record": null,
+ "sessions": {
+  "indy_20160622_01": {
+   "r2": 0.7099411985188837,
+   "p_avg_uW": 8.8791756083563,
+   "e_bin_nJ": 35.5167024334252
+  },
+  "indy_20160630_01": {
+   "r2": 0.5917019611703953,
+   "p_avg_uW": 7.208757323736942,
+   "e_bin_nJ": 28.835029294947766
+  },
+  "indy_20170131_02": {
+   "r2": 0.6451846742982998,
+   "p_avg_uW": 6.674111370536272,
+   "e_bin_nJ": 26.696445482145087
+  }
+ },
+ "challenge_commit": "v1.0"
+}

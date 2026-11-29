@@ -1,0 +1,30 @@
+{
+ "team": "flow test",
+ "design": "SRAM22 probe: linear read-out in one macro",
+ "rtl": [
+  "rtl/sram_probe.v",
+  "rtl/neat_clkgate.v"
+ ],
+ "clock_period_ns": 200,
+ "utilisation_pct": 30,
+ "macros": {
+  "sram22_2048x32m8w8": [
+   "u_mem"
+  ]
+ },
+ "sessions": {
+  "indy_20160630_01": {
+   "affine": {
+    "x": [
+     1.0,
+     0.0
+    ],
+    "y": [
+     1.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "notes": "A flow test, not a decoder: the 96 x 2 int16 read-out weights are numpy default_rng(1).integers(-300, 300, (96, 2)), word c of the image = x | y << 16 of channel c. No pipeline; only the session indy_20160630_01."
+}

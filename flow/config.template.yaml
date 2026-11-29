@@ -1,0 +1,49 @@
+# NEAT BMI Decoder Challenge: the LibreLane configuration of every submission. flow/tools/make_config.py fills the
+# fields set to null from submission.json (RTL files, include directory, clock period), with the paths of the flow's
+# own files (constraints, excluded cells) and from the attempt of flow/harden.sh (utilisation, placement density,
+# threads), adds the SRAM22 macros and their floorplan
+# (flow/tools/macro_config.py) and writes the result as JSON, a serialised dictionary: no text of a submission becomes
+# part of the configuration's syntax. After the run, flow/tools/check_metrics.py checks every variable of that
+# configuration against the run's resolved configuration. Everything else is fixed: sky130A / sky130_fd_sc_hd, setup
+# and hold checked at all nine corners (power is measured at the typical corner, tt 1.8 V 25 C), and LibreLane's
+# defaults except what a measurement needs: decap-free fill, no antenna diodes or repair, no port buffers, drive-1
+# cells in synthesis, no delay cells as buffers, zero setup margins, and a second design and timing repair after global
+# routing (hold margin 0.3 ns, raised by harden.sh when only hold fails). The flow stops after sign-off STA (no GDS
+# streamout, no Magic or KLayout DRC, no LVS): routing DRC errors are those of the detailed router.
+DESIGN_NAME: neat_decoder
+VERILOG_FILES: null                  # the rtl list of submission.json
+VERILOG_INCLUDE_DIRS: null           # rtl/gen/<session> of the submission
+VERILOG_DEFINES: [NEAT_SYNTH]        # synthesis only (the examples select the sky130 clock-gate cell with it)
+CLOCK_PORT: clk
+CLOCK_PERIOD: null                   # clock_period_ns of submission.json
+PNR_SDC_FILE: null                   # flow/neat_decoder.sdc
+SIGNOFF_SDC_FILE: null               # flow/neat_decoder.sdc
+STD_CELL_LIBRARY: sky130_fd_sc_hd
+DRT_THREADS: null                    # NEAT_THREADS - 2 (env/env.sh)
+STA_THREADS: 2
+FP_SIZING: relative
+FP_CORE_UTIL: null                   # the utilisation of the attempt
+PL_TARGET_DENSITY_PCT: null          # the utilisation + 10
+DECAP_CELLS: []                      # decap-free fill: the measured leakage is that of the logic (and the macros)
+RUN_HEURISTIC_DIODE_INSERTION: false # no antenna diodes: silicon robustness, not part of the measured circuit
+DIODE_ON_PORTS: none
+RUN_ANTENNA_REPAIR: false
+DRT_ANTENNA_REPAIR_ITERS: 0          # nor after detailed routing, where LibreLane repairs antennas by default
+DESIGN_REPAIR_BUFFER_INPUT_PORTS: false  # an IP inside a larger circuit: no port buffers; the outputs drive the load
+DESIGN_REPAIR_BUFFER_OUTPUT_PORTS: false # of the constraints (OUTPUT_CAP_LOAD, LibreLane's default 33.4 fF)
+SYNTH_EXCLUDED_CELL_FILE: null       # flow/sky130_hd_no_synth_drive1.cells: the PDK's list without its drive-1 logic
+                                     # cells; with the PDK's, synthesis maps to drive 2 and OpenROAD sizes nothing down
+EXTRA_EXCLUDED_CELLS: ["sky130_fd_sc_hd__clkdlybuf4s*"]   # LibreLane 3.0.16's OpenROAD would buffer nets with this
+                                     # slow delay cell (OpenROAD issue #10622): slow slews and more power
+GRT_ALLOW_CONGESTION: true           # let a congested design reach detailed routing; the watchdog of harden.sh stops it
+PL_RESIZER_SETUP_SLACK_MARGIN: 0     # latches borrow time and report exactly 0 setup slack; a positive margin makes
+GRT_RESIZER_SETUP_SLACK_MARGIN: 0    # the repair loop on them for hours, changing nothing (sign-off still needs >= 0)
+RUN_POST_GRT_DESIGN_REPAIR: true     # after global routing, repair slews and loads again on the global routes: the
+                                     # repair before routing leaves weak fanout trees (OpenROAD issue #10622)
+RUN_POST_GRT_RESIZER_TIMING: true    # then repair setup and hold again on the global routes, at every corner, with this
+GRT_RESIZER_HOLD_SLACK_MARGIN: 0.3   # hold margin (ns; harden.sh raises it to 0.4 and 0.5 when only hold fails): the
+                                     # estimates before detailed routing were up to 0.2 ns optimistic at the fast corner
+ERROR_ON_SYNTH_CHECKS: false
+ERROR_ON_UNMAPPED_CELLS: false       # LibreLane counts kept $paramod sub-modules as unmapped cells; check_metrics.py
+                                     # counts the real ones
+RUN_LINTER: false
