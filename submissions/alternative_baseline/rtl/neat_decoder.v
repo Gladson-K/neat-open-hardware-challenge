@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 `include "neat_config.vh"       // generated: NEAT_H, NEAT_SRAM_NEURONS (the neurons with input weights in the SRAM)
 `include "neat_weights.vh"      // generated: the shared constant weights as modules (neat_rom)
-// NEAT BMI Decoder Challenge: the alternative baseline, constants, an SRAM22 block and latches in one circuit.
+// NEAT Open Hardware Challenge: the alternative baseline, constants, an SRAM22 block and latches in one circuit.
 //
 // An event-driven integer SNN: 96 inputs -> H recurrent LIF neurons -> 2 non-spiking leaky integrators, int8 weights,
 // bit-exact with pipeline/snn_int.py. Per bin, saturating adds in this order:

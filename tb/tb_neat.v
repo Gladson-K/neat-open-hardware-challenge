@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-// NEAT BMI Decoder Challenge: the testbench, for RTL and gate-level simulation.
+// NEAT Open Hardware Challenge: the testbench, for RTL and gate-level simulation.
 //
 // Real-time presentation of a token stream: bin k starts at T0 + k x BIN_NS. The events of the bin are offered one at
 // a time through the valid/ready handshake (ascending channel id, one idle cycle after each accepted event), then the

@@ -1,4 +1,4 @@
-# NEAT BMI Decoder Challenge: the tool environment. Usage: source env/env.sh
+# NEAT Open Hardware Challenge: the tool environment. Usage: source env/env.sh
 # The defaults are those of a fresh installation in your home directory (env/SETUP.md); a variable exported before
 # sourcing this file keeps its value.
 # The settings of one machine go in env/local.sh, which git does not track: when it exists, env.sh sources it first,
@@ -65,7 +65,7 @@ export PYTHONDONTWRITEBYTECODE=1
 
 # what was found, for the person who sources this file (the scripts discard it)
 _neat_later="not installed (needed only for place and route: env/SETUP.md"
-echo "NEAT BMI Decoder Challenge in $NEAT_ROOT"
+echo "NEAT Open Hardware Challenge in $NEAT_ROOT"
 if [[ "$NEAT_PYTHON" == python3 ]]; then
   echo "  Python:          python3 of the system (no .venv in the repository: env/SETUP.md, step 2)"
 else

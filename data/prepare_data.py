@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare the NeuroBench primate-reaching (Indy) sessions for the NEAT decoder challenge.
+"""Prepare the NeuroBench primate-reaching (Indy) sessions for the NEAT Open Hardware Challenge.
 
 Replicates neurobench.datasets.PrimateReaching with the benchmark settings of the NeuroBench primate-reaching
 baselines (num_steps=1, train_ratio=0.5, bin_width=0.004, biological_delay=0, remove_segments_inactive=False,

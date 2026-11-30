@@ -14,7 +14,7 @@ EOF
 case "${1:-}" in -h|--help) usage 0 ;; esac
 [[ $# -eq 0 ]] || usage 2
 cd "$(dirname "$0")"
-REPO="neat-symposium/neat-bmi-challenge"
+REPO="neat-symposium/neat-open-hardware-challenge"
 declare -A SHA256=(
   [sram22_2048x32m8w8/sram22_2048x32m8w8.gds]=87ea02986172745517e66c6c83a115384cdedc441fbe9026f8022c12e5646953
 )

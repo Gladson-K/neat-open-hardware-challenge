@@ -2,7 +2,7 @@
 `include "neat_config.vh"       // generated: NEAT_H, NEAT_V_BITS, NEAT_R, NEAT_HP, NEAT_GROUP;
                                 //            NEAT_K1(j), NEAT_K2(r), NEAT_S2(r)
 `include "neat_weights.vh"      // generated: module neat_rom, the shared weights, one ROM column per neuron
-// NEAT BMI Decoder Challenge: event-driven recurrent integer SNN, 96 inputs -> H LIF neurons -> R leaky integrators
+// NEAT Open Hardware Challenge: event-driven recurrent integer SNN, 96 inputs -> H LIF neurons -> R leaky integrators
 // per axis. Bit-exact with pipeline/snn_m2.py. Per bin, all adds saturating, in this order:
 //   v[j] += W1[c][j]                 for every event c of the bin, as it arrives
 //   v[j] += B[j]                     the bias row of the session (after the tick)

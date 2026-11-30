@@ -1,4 +1,4 @@
-# NEAT BMI Decoder Challenge
+# NEAT Open Hardware Challenge
 
 **Build the most accurate brain-signal decoder that runs on 10 microwatts.**
 
@@ -52,7 +52,7 @@ design like the baseline needs 24 GB of memory and 27 GB more disk. A GPU is not
 **Start here:** [quick start](#quick-start) · [the rules in one page](RULES.md#the-rules-in-one-page) ·
 [leaderboard](LEADERBOARD.md) · [questions and answers](FAQ.md) ·
 [words we use](FAQ.md#words-used-in-this-repository) ·
-[ask us](https://github.com/neat-symposium/neat-bmi-challenge/discussions)
+[ask us](https://github.com/neat-symposium/neat-open-hardware-challenge/discussions)
 
 The challenge is part of the [NEAT symposium](https://www.neat-symposium.org) (Netherlands Embedded AI
 Technologies). [Who we are](#who-we-are).
@@ -87,7 +87,7 @@ An entry that stays within 10 µW and passes the checks is listed on the [leader
 
 1. **Get the repository.** The scripts run on Linux.
    ```bash
-   git clone https://github.com/neat-symposium/neat-bmi-challenge && cd neat-bmi-challenge
+   git clone https://github.com/neat-symposium/neat-open-hardware-challenge && cd neat-open-hardware-challenge
    ```
 2. **Install Icarus Verilog and Python**, steps 1 and 2 of [`env/SETUP.md`](env/SETUP.md) (about ten minutes), then
    `source env/env.sh`. Run this line again in every new terminal. It sets `$NEAT_PYTHON`, the Python of the
@@ -195,8 +195,8 @@ committee of NEAT, answers the questions and runs the evaluations.
 
 ## Questions
 
-Ask in the [Discussions](https://github.com/neat-symposium/neat-bmi-challenge/discussions) of this repository, so
-that every team sees every answer. [FAQ.md](FAQ.md) collects the common ones. Submissions and anything private go to
+Ask in the [Discussions](https://github.com/neat-symposium/neat-open-hardware-challenge/discussions) of this repository,
+so that every team sees every answer. [FAQ.md](FAQ.md) collects the common ones. Submissions and anything private go to
 info@neat-symposium.org.
 
 ## Timeline

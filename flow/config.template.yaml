@@ -1,4 +1,4 @@
-# NEAT BMI Decoder Challenge: the LibreLane configuration of every submission. flow/tools/make_config.py fills the
+# NEAT Open Hardware Challenge: the LibreLane configuration of every submission. flow/tools/make_config.py fills the
 # fields set to null from submission.json (RTL files, include directory, clock period), with the paths of the flow's
 # own files (constraints, excluded cells) and from the attempt of flow/harden.sh (utilisation, placement density,
 # threads), adds the SRAM22 macros and their floorplan

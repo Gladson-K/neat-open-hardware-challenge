@@ -1,4 +1,4 @@
-# NEAT BMI Decoder Challenge: the rules (version 1.0)
+# NEAT Open Hardware Challenge: the rules (version 1.0)
 
 An open challenge without a deadline: design the most accurate circuit that decodes the velocity of a finger from
 brain spikes, in real time, on at most 10 µW, on an open 130 nm process. Anyone may take part, alone or in a team,
@@ -175,8 +175,8 @@ rules, and on changes to these rules.
   they supervise. They may submit. Their entries are listed in the second table with a mark. They set no record and
   win no prize, so they never raise the bar for the other teams. The baseline is the one exception: it is the first
   record.
-* **Questions.** Ask in the [Discussions](https://github.com/neat-symposium/neat-bmi-challenge/discussions) of the
-  repository. Questions and answers are public, so every team has the same information. Private matters go to
+* **Questions.** Ask in the [Discussions](https://github.com/neat-symposium/neat-open-hardware-challenge/discussions) of
+  the repository. Questions and answers are public, so every team has the same information. Private matters go to
   info@neat-symposium.org.
 
 ## 5. Training rules

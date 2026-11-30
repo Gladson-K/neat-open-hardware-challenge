@@ -1,7 +1,7 @@
 # Questions and answers
 
 The rules are in [RULES.md](RULES.md). Where an answer here and the rules differ, the rules count. Ask what is
-missing in the [Discussions](https://github.com/neat-symposium/neat-bmi-challenge/discussions). The
+missing in the [Discussions](https://github.com/neat-symposium/neat-open-hardware-challenge/discussions). The
 [word list](#words-used-in-this-repository) at the end explains the terms of this repository.
 
 ## Taking part
