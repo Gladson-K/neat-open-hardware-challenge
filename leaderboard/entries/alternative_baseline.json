@@ -8,7 +8,7 @@
  "organisers": true,
  "baseline": false,
  "received": "2026-11-27",
- "evaluated": "2026-11-27",
+ "evaluated": "2026-11-30",
  "design": "recurrent SNN 96-96-2, input weights of 80 neurons in SRAM22, latch read-out",
  "clock_period_ns": 200,
  "score_r2_mean": 0.648942611329193,

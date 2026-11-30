@@ -60,7 +60,7 @@ baselines are in their folders (`evaluation/report.md`). For the starter design,
 | score R² | 0.408 | 0.649 | 0.726 |
 | average power, mean of the three sessions | 0.59 µW | 7.59 µW | 5.99 µW |
 | of which leakage | 0.04 µW | 2.54 µW | 0.71 µW |
-| standard cells | 7 963 | 61 831 | 260 276 |
+| standard cells | 7 963 | 61 831 | 260 250 |
 | area of the die | 0.14 mm² | 2.98 mm² | 7.13 mm² |
 | utilisation, declared and final | 50 % and 71 % | 20 % and 22 % | 20 % and 27 % |
 | clock cycles per bin | 14 to 23 | 112 to 212 | 32 to 42 |
@@ -115,14 +115,14 @@ switch for 141 cycles per bin, and together they draw 3.6 µW.
 
 | kind of cell | cells | activity µW | leakage µW | total µW | share |
 |---|---|---|---|---|---|
-| logic | 182 189 | 2.181 | 0.351 | 2.532 | 47 % |
+| logic | 182 189 | 2.182 | 0.351 | 2.532 | 47 % |
 | buffers and inverters | 48 278 | 0.915 | 0.134 | 1.049 | 20 % |
-| gated clock trees | 3 700 | 0.718 | 0.033 | 0.751 | 14 % |
+| gated clock trees | 3 700 | 0.716 | 0.033 | 0.750 | 14 % |
 | flip-flops | 18 424 | 0.576 | 0.151 | 0.726 | 14 % |
-| hold delay cells | 7 193 | 0.227 | 0.030 | 0.257 | 5 % |
-| root clock tree | 20 | 0.037 | 0.000 | 0.037 | 1 % |
+| hold delay cells | 7 167 | 0.225 | 0.030 | 0.256 | 5 % |
+| root clock tree | 20 | 0.036 | 0.000 | 0.037 | 1 % |
 | clock gates | 472 | 0.006 | 0.005 | 0.011 | 0 % |
-| **total** | | | | **5.348** | |
+| **total** | | | | **5.345** | |
 
 The logic takes almost half, mostly the adders of the 256 neurons and the ROM columns that hold their weights. The
 clock costs little. It runs for about 32 cycles per bin and stops in between, and clock gates keep it away from the

@@ -10,7 +10,7 @@ The records, in the order in which they were set. The last row is the current re
 
 | evaluated | team | design | score R² | power µW | cells | area mm² (utilisation) | clock | improvement |
 |---|---|---|---|---|---|---|---|---|
-| 2026-11-28 | baseline | [recurrent SNN 96-256-2, hardwired hidden layers, read-out in flip-flops](submissions/baseline/) | 0.7259 | 5.99 | 260 276 | 7.13 (20 %) | 5 MHz | first record |
+| 2026-11-30 | baseline | [recurrent SNN 96-256-2, hardwired hidden layers, read-out in flip-flops](submissions/baseline/) | 0.7259 | 5.99 | 260 250 | 7.13 (20 %) | 5 MHz | first record |
 
 ## Other eligible entries
 
@@ -18,7 +18,7 @@ Every other eligible entry, ordered by score. Different approaches have merit be
 
 | evaluated | team | design | score R² | power µW | cells | area mm² (utilisation) | clock |
 |---|---|---|---|---|---|---|---|
-| 2026-11-27 | alternative baseline † | [recurrent SNN 96-96-2, input weights of 80 neurons in SRAM22, latch read-out](submissions/alternative_baseline/) | 0.6489 | 7.59 | 61 831 | 2.98 (20 %) | 5 MHz |
+| 2026-11-30 | alternative baseline † | [recurrent SNN 96-96-2, input weights of 80 neurons in SRAM22, latch read-out](submissions/alternative_baseline/) | 0.6489 | 7.59 | 61 831 | 2.98 (20 %) | 5 MHz |
 
 † entry of the organisers: listed, sets no record and wins no prize.
 

@@ -180,8 +180,8 @@ The flow and the measurement give the same result on every run with the same too
 exception. The OpenROAD of LibreLane 3.0.16 breaks a few ties by memory address, and that can depend on the length
 of the file paths. The flow fixes everything else that varies between runs, such as Python's hash seed. So a layout
 made in another folder can differ in a few cells. We placed and routed three designs in two folders each. One came
-out identical. One, with 102 777 cells, differed in one buffer and in 0.0002 µW of average power. The baseline kept
-its 260 276 cells, and its power in one session differed by 0.001 µW.
+out identical. One, with 102 777 cells, differed in one buffer and in 0.0002 µW of average power. Two runs of the
+baseline, with 260 250 cells, differed in 26 hold delay cells and in 0.003 µW of average power.
 
 ## Threads
 

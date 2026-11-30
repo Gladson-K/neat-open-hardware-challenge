@@ -3,21 +3,21 @@
  "design": "recurrent SNN 96-256-2, hardwired hidden layers, read-out in flip-flops",
  "clock_period_ns": 200,
  "score_r2_mean": 0.7259031368378607,
- "p_avg_uW_mean": 5.987729393492638,
+ "p_avg_uW_mean": 5.985320356151608,
  "power_cap_uW": 10.0,
  "eligible": true,
  "problems": [],
  "harden": {
-  "cells": 260276,
-  "cell_area_um2": 1893100,
+  "cells": 260250,
+  "cell_area_um2": 1892840,
   "die_area_um2": 7127000,
   "utilisation_pct": 20,
   "hold_margin_ns": 0.3,
-  "setup_ws_ns": 117.89693132868706,
-  "hold_ws_ns": 0.38288350268089744,
-  "setup_ws_all_corners_ns": 115.98124033897774,
+  "setup_ws_ns": 117.90226039920526,
+  "hold_ws_ns": 0.4021787347596728,
+  "setup_ws_all_corners_ns": 115.9929074510289,
   "setup_worst_corner": "max_ss_100C_1v60",
-  "hold_ws_all_corners_ns": 0.0971864838336535,
+  "hold_ws_all_corners_ns": 0.10983281262021634,
   "hold_worst_corner": "max_ff_n40C_1v95",
   "pass": true,
   "reasons": [],
@@ -28,7 +28,7 @@
     "hold_margin_ns": 0.3,
     "clock_gates_fixed_before_cts": false,
     "status": "accepted",
-    "minutes": 123,
+    "minutes": 117,
     "reason": ""
    }
   ]
@@ -36,47 +36,47 @@
  "slew_violations": {
   "corners": {
    "max_ff_n40C_1v95": {
-    "pins": 1193,
+    "pins": 1134,
     "clock_pins": 1,
     "macro_pins": 0
    },
    "max_ss_100C_1v60": {
-    "pins": 59296,
+    "pins": 59056,
     "clock_pins": 1,
     "macro_pins": 0
    },
    "max_tt_025C_1v80": {
-    "pins": 3596,
+    "pins": 3639,
     "clock_pins": 1,
     "macro_pins": 0
    },
    "min_ff_n40C_1v95": {
-    "pins": 416,
+    "pins": 457,
     "clock_pins": 0,
     "macro_pins": 0
    },
    "min_ss_100C_1v60": {
-    "pins": 36369,
+    "pins": 36407,
     "clock_pins": 1,
     "macro_pins": 0
    },
    "min_tt_025C_1v80": {
-    "pins": 1699,
+    "pins": 1710,
     "clock_pins": 1,
     "macro_pins": 0
    },
    "nom_ff_n40C_1v95": {
-    "pins": 870,
+    "pins": 808,
     "clock_pins": 0,
     "macro_pins": 0
    },
    "nom_ss_100C_1v60": {
-    "pins": 47265,
+    "pins": 47345,
     "clock_pins": 1,
     "macro_pins": 0
    },
    "nom_tt_025C_1v80": {
-    "pins": 2474,
+    "pins": 2467,
     "clock_pins": 1,
     "macro_pins": 0
    }
@@ -88,9 +88,9 @@
     "pin": "clk",
     "cell": "port",
     "corner": "max_ss_100C_1v60",
-    "slew_ns": 1.648057,
+    "slew_ns": 1.670195,
     "limit_ns": 0.75,
-    "slack_ns": -0.898057,
+    "slack_ns": -0.920196,
     "clock": true,
     "macro": false
    }
@@ -115,9 +115,9 @@
    "zero_image_r2": -0.002096852983218822,
    "block_cycles_per_bin": 39.16402877697842,
    "block_active_ns_mean": 7833,
-   "p_avg_uW": 7.148245577832074,
-   "p_leak_uW": 0.7112152,
-   "e_bin_nJ": 28.592982311328296,
+   "p_avg_uW": 7.145588196086435,
+   "p_leak_uW": 0.7111294,
+   "e_bin_nJ": 28.58235278434574,
    "cycles_per_bin": 42.1162,
    "active_ns_mean": 8423,
    "latency_ns_max": 12600.0,
@@ -136,9 +136,9 @@
    "zero_image_r2": -0.00020197168616076233,
    "block_cycles_per_bin": 30.646057481106435,
    "block_active_ns_mean": 6129,
-   "p_avg_uW": 5.348132964207685,
-   "p_leak_uW": 0.7103174999999999,
-   "e_bin_nJ": 21.39253185683074,
+   "p_avg_uW": 5.345348715460283,
+   "p_leak_uW": 0.7102229,
+   "e_bin_nJ": 21.38139486184113,
    "cycles_per_bin": 31.5752,
    "active_ns_mean": 6315,
    "latency_ns_max": 8600.0,
@@ -157,9 +157,9 @@
    "zero_image_r2": -0.0003017767948759742,
    "block_cycles_per_bin": 30.252609563281908,
    "block_active_ns_mean": 6051,
-   "p_avg_uW": 5.466809638438156,
-   "p_leak_uW": 0.7132744,
-   "e_bin_nJ": 21.867238553752625,
+   "p_avg_uW": 5.465024156908108,
+   "p_leak_uW": 0.7131937,
+   "e_bin_nJ": 21.86009662763243,
    "cycles_per_bin": 31.9674,
    "active_ns_mean": 6393,
    "latency_ns_max": 12400.0,

@@ -4,7 +4,7 @@ Score (mean test R²): **0.6489**. Average power (mean of the sessions): **7.587
 
 Layout: 61 831 standard cells with 0.517 mm² of area, on a die of 2.98 mm² at 20 % utilisation. Hold margin of the timing repair: 0.3 ns. Worst slack at the typical corner (tt, 1.8 V, 25 °C): setup 0.00 ns, hold 0.51 ns. Over all nine corners: setup 0.00 ns (max_ss_100C_1v60), hold 0.18 ns (max_ff_n40C_1v95).
 
-Place and route: run u20 accepted after 222 min.
+Place and route: run u20 accepted after 234 min.
 
 Slow signal edges (slew violations) on clock pins and on pins of memory blocks, at the nine corners. They are reported and do not reject a layout. Found: 1 clock pin and 39 pins of memory blocks with a violation at one corner or more. At the typical corner with nominal parasitics: 0 clock pins and 28 pins of memory blocks, of 473 pins with a violation in the whole design. The worst, each at its worst corner:
 
@@ -21,7 +21,7 @@ Slow signal edges (slew violations) on clock pins and on pins of memory blocks, 
 | u_mem/dout[9] | sram22_2048x32m8w8 | max_ss_100C_1v60 | 1.128 | 0.351 |
 | u_mem/dout[17] | sram22_2048x32m8w8 | max_ss_100C_1v60 | 1.105 | 0.351 |
 
-Accuracy and checks, on the whole test block (the empty-stream and zero-image checks on 5000 bins):
+Accuracy and checks, on the whole test block (the empty-stream check and the zero-image run on 5000 bins; the zero-image R² is information for the committee):
 
 | session | R² | R² x | R² y | synthesis view = RTL | real time | empty R² | zero-image R² |
 |---|---|---|---|---|---|---|---|

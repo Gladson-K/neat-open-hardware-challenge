@@ -202,7 +202,7 @@ and cycles per bin, come from the routed circuit at 20 % utilisation, over the f
 | indy_20170131_02 |  52 116 | 0.7754 | 3.9 | 13.1 | 32.0 | 5.47 µW | 0.71 µW | 21.9 nJ |
 | **mean** | | **0.7259** | | | | **5.99 µW** | | |
 
-The layout has 260 276 standard cells (tap cells not counted) with 1.89 mm² of area, on a die of 7.13 mm². Setup
+The layout has 260 250 standard cells (tap cells not counted) with 1.89 mm² of area, on a die of 7.13 mm². Setup
 and hold are met at all nine corners, with a hold margin of 0.3 ns. The empty stream and the image of zeros give an
 R² within 0.01 of zero on every session. [`../../TIPS.md`](../../TIPS.md) splits the power by kind of cell.
 
