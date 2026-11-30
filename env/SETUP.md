@@ -133,7 +133,7 @@ On our computer, with 10 threads:
 | the pipeline: training and generating | 17 s | 4 minutes | 9 minutes |
 | simulation of a whole test block | 3 to 8 minutes | 10 to 34 minutes | 35 minutes to 2 hours |
 | the same on the synthesis view, the three sessions at the same time | 4 to 10 minutes | 13 to 33 minutes | 3.6 to 10.4 hours |
-| place and route | 4 minutes | 3.7 hours | 2 hours |
+| place and route | 4 minutes | 3.9 hours | 2 hours |
 | simulation of the routed circuit, 5000 bins, and the power | 5 to 10 minutes per session | 2 to 3 hours per session | 4 to 5 hours per session |
 | the whole evaluation (`evaluate/evaluate.sh`) | 32 minutes | 8 hours | 17 hours |
 | memory at the peak | 2 GB | 6 GB | 21 GB |

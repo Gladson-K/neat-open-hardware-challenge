@@ -29,8 +29,8 @@ We evaluate every submission with the scripts of this repository. They are the s
 8. **Fair play.** Train on the training and validation blocks only. You may pick the best of several trained models
    by its score on the test block, as we did for the baseline. Do not hide trained numbers or stored answers in your
    Verilog, and do not build a fixed network for each session into the circuit (section 6). We run your code in a
-   sandbox, a closed environment without network: do not try to get around it. All this counts as cheating. We
-   check every design for it ourselves and remove entries that deceive.
+   sandbox, a closed environment without network: do not try to get around it. Breaking any of these counts as
+   cheating. We check every design for it ourselves and remove entries that deceive.
 9. **Who decides.** A committee of three organisers of the NEAT symposium (section 4). A member takes no part in
    decisions on entries of their own group.
 10. **Changes.** These are the rules of version 1.0. We announce changes in the Discussions of the repository and
@@ -194,7 +194,7 @@ rules, and on changes to these rules.
   (section 3). In practice you train your final recipe with several seeds at home, score each model on the test
   block, and write the seed of the model you chose into your pipeline. Our run trains that one model again, and ends
   with your weights only if your training gives the same results on our computer. Otherwise our run is like another
-  seed. On the CPU, a training can give the same results on other computers with an Intel processor. On an AMD
+  seed. On the CPU, training can give the same results on other computers with an Intel processor. On an AMD
   processor, our training runs with PyTorch gave other weights. On a GPU, only the same GPU model gives the same results
   ([FAQ.md](FAQ.md#the-evaluation)). The baseline is the best of 50 pairs of seeds, and the alternative baseline the
   best of ten seeds. The spread between seeds bounds what such a choice can gain: over its 50 pairs of seeds the
@@ -323,7 +323,7 @@ utilisation and your SRAM22 blocks, and nothing else.
 ## 8. The evaluation
 
 For each submission we run `evaluate/submit.sh`. It first checks `submission.json` and the files of the repository
-(`evaluate/subm.py`). We run this check first, and tell you as soon as possible when something is missing. A
+(`evaluate/subm.py`). We tell you as soon as possible when something is missing. A
 repository that fails it is refused before any of its code runs. Then come seven steps. You can run all of them at
 home ([evaluate/README.md](evaluate/README.md)).
 

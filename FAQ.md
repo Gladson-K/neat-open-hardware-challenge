@@ -18,7 +18,7 @@ room to grow.
 
 **Do I need a GPU?**
 No. All three of our designs train on the CPU: the starter design in 20 seconds, the alternative baseline in about
-four minutes and the baseline in about nine. Our computer has one GPU with 8 GB for pipelines that want one, but a
+four minutes and the baseline in about nine. Our computer has one GPU with 8 GB for pipelines that want one, but
 training on the CPU is easier to reproduce ([below](#the-evaluation)).
 
 **Does it run on Windows or on a Mac?**
@@ -57,7 +57,7 @@ that still waits and takes the arrival time of the new e-mail.
 ## The task
 
 **Why 10 µW?**
-An implant has little power to spend, because it may not warm the tissue around it and should run for years. Most of
+An implant has little power to spend, because it must not warm the tissue around it and should run for years. Most of
 that power goes to the amplifiers and to the radio. A decoder at 10 µW takes about as much as the amplifiers of a
 few electrodes, so it adds almost nothing. On a 130 nm process the budget is also hard enough to force choices: the
 leakage of a large circuit alone uses much of it.

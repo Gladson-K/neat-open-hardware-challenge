@@ -4,7 +4,7 @@
 
 A brain-machine interface reads the activity of neurons in the motor cortex and decodes the movement a person
 intends, for example to steer a cursor or a prosthetic hand. Today the decoder runs on a computer outside the body.
-Inside an implant it has to work on very little power, because an implant may not warm the tissue around it and
+Inside an implant it has to work on very little power, because an implant must not warm the tissue around it and
 should run for years. We set the budget at 10 µW, about what the amplifiers of a few electrodes take: a decoder at
 this level adds almost nothing to an implant. On an open 130 nm process this budget is hard to meet. The network and
 the circuit have to be designed together, and that is what this challenge is about.
@@ -110,7 +110,7 @@ An entry that stays within 10 µW and passes the checks is listed on the [leader
    tb/run_rtl.sh mysub $S data/streams/$S/test_full.hex work/first 200
    "$NEAT_PYTHON" mysub/pipeline/check_bitexact.py $S data/prepared/$S.npz work/first/out.txt
    ```
-   The simulation ends with `PASS: 200 bins, real time met` and the check with `BIT-EXACT`: the circuit gives the
+   The simulation prints `PASS: 200 bins, real time met` and the check with `BIT-EXACT`: the circuit gives the
    same numbers as its model in Python.
 6. **See the record.** Run the baseline on the first 5000 bins of one test block. These are 20 seconds of the
    recording, and the simulation takes about four minutes:
