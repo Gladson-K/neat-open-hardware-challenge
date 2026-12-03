@@ -8,7 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DESIGN = HERE.parent
 sys.path.insert(0, str(DESIGN / "bench"))
-v02_pipeline = DESIGN.parents[1] / "v0.2-decoder-optimization" / "pipeline"
+v02_pipeline = DESIGN.parent / "v0.2-decoder-optimization" / "pipeline"
 if v02_pipeline.is_dir():
     sys.path.insert(0, str(v02_pipeline))
 
