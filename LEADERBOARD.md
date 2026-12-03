@@ -26,7 +26,9 @@ Every other eligible entry, ordered by score. Different approaches have merit be
 
 Every submission we received, newest first. A team has one submission waiting at a time: a newer one replaces it.
 
-No submission has been received yet.
+| received (UTC) | team | status |
+|---|---|---|
+| 2026-12-03 13:34:19 | J.d'Arc | waiting |
 
 ## How to read the columns
 
