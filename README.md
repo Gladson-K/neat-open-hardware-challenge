@@ -160,7 +160,7 @@ An entry that stays within 10 µW and passes the checks is listed on the [leader
     git rev-parse HEAD     # the commit hash that you send us
     ```
     Send the address and the commit hash to info@neat-symposium.org. We check the files of your repository and add
-    your submission to the list on the [leaderboard page](LEADERBOARD.md). If something is missing, we tell you as
+    your submission to the queue on the [leaderboard page](LEADERBOARD.md). If something is missing, we tell you as
     soon as possible. Submissions are evaluated one after the other, in the order in which they arrive
     ([what happens then](FAQ.md#the-evaluation)).
 

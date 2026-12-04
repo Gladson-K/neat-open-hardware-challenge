@@ -101,12 +101,12 @@ else sees them.
 ## The evaluation
 
 **What happens after I submit, and how long until I get a result?**
-We process submissions in the order in which they arrive. First we check the files of your repository. If something
-is missing, we tell you as soon as possible. Otherwise we confirm and add your submission to the list on the
+We process submissions in the order in which they arrive. First we check the files of your repository. If something is
+missing, we tell you as soon as possible. Otherwise we confirm and add your submission to the queue on the
 [leaderboard page](LEADERBOARD.md), which shows who is before you. One evaluation takes from half an hour for a small
-design to about 17 hours for one like the baseline. When yours is done, we publish its report in `submissions/` and
-write to you. We aim to confirm within a few working days and to finish within two weeks of your e-mail. This is a
-best effort, not a promise: when many teams submit at once, it takes longer.
+design to about 17 hours for one like the baseline. When yours is done, we review the result, publish it with its report
+in `submissions/` and write to you. We aim to confirm within a few working days and to finish within two weeks of your
+e-mail. This is a best effort, not a promise: when many teams submit at once, it takes longer.
 
 **My score at home differs from yours. Why?**
 We train your network again on our computer, and the result of that run counts. A pipeline with fixed seeds gives

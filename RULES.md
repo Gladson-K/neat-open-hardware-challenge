@@ -1,4 +1,4 @@
-# NEAT Open Hardware Challenge: the rules (version 1.0)
+# NEAT Open Hardware Challenge: the rules (version 1.1)
 
 An open challenge without a deadline: design the most accurate circuit that decodes the velocity of a finger from
 brain spikes, in real time, on at most 10 µW, on an open 130 nm process. Anyone may take part, alone or in a team,
@@ -26,15 +26,16 @@ We evaluate every submission with the scripts of this repository. They are the s
 7. **The prize.** Each record can win a gift card worth EUR 200. The committee awards it when the entry follows
    these rules, its gain comes from a change of design or training, and our evaluation reproduces the result.
    Section 3 gives the limits.
-8. **Fair play.** Train on the training and validation blocks only. You may pick the best of several trained models
-   by its score on the test block, as we did for the baseline. Do not hide trained numbers or stored answers in your
-   Verilog, and do not build a fixed network for each session into the circuit (section 6). We run your code in a
-   sandbox, a closed environment without network: do not try to get around it. Breaking any of these counts as
-   cheating. We check every design for it ourselves and remove entries that deceive.
+8. **Fair play.** Train on the training and validation blocks only. You may pick the best of several trained models by
+   its score on the test block, as we did for the baseline, and you may choose the settings of your network and of its
+   training by that score. Do not hide trained numbers or stored answers in your Verilog, and do not build a fixed
+   network for each session into the circuit (section 6). We run your code in a sandbox, a closed environment without
+   network: do not try to get around it. Breaking any of these counts as cheating. We check every design for it
+   ourselves and remove entries that deceive.
 9. **Who decides.** A committee of three organisers of the NEAT symposium (section 4). A member takes no part in
    decisions on entries of their own group.
-10. **Changes.** These are the rules of version 1.0. We announce changes in the Discussions of the repository and
-    list them at the end of this file.
+10. **Changes.** These are the rules of version 1.1. We announce changes in the Discussions of the repository and list
+    them at the end of this file.
 
 The sections below give the details. Two technical documents belong to the rules: [flow/README.md](flow/README.md)
 describes the flow and the power measurement, and [evaluate/README.md](evaluate/README.md) the evaluation and its
@@ -127,8 +128,8 @@ or in which of its trained models it ships, sets no record and goes to the secon
 committee decides.
 
 **Provisional records.** A record is provisional while a submission that arrived before it still waits for its
-evaluation: the earlier submission can still take its place. The leaderboard marks a provisional record. A waiting
-submission of the organisers makes no record provisional, because it sets no record (section 4).
+evaluation or for our review of it: the earlier submission can still take its place. The leaderboard marks a provisional
+record. A waiting submission of the organisers makes no record provisional, because it sets no record (section 4).
 
 **The prize.** A record can win a gift card worth EUR 200. The gift cards can be redeemed in the Netherlands. We
 will do our best to accommodate a winner who lives in another country. The prize is never a cash payment or a bank
@@ -189,15 +190,15 @@ rules, and on changes to these rules.
   no labels (section 8, step 1). The parameters from this run are the official ones. So a pipeline must give the same
   result on every run: fixed seeds, deterministic settings of its libraries, statistics computed in float64.
   [FAQ.md](FAQ.md) says what to expect when our computer differs from yours.
-* **Choosing among trained models by their test score is allowed, for every team alike.** The test labels are
-  public, so it could not be prevented. It is a choice and never training, and on its own it sets no record
-  (section 3). In practice you train your final recipe with several seeds at home, score each model on the test
-  block, and write the seed of the model you chose into your pipeline. Our run trains that one model again, and ends
-  with your weights only if your training gives the same results on our computer. Otherwise our run is like another
-  seed. On the CPU, training can give the same results on other computers with an Intel processor. On an AMD
-  processor, our training runs with PyTorch gave other weights. On a GPU, only the same GPU model gives the same results
-  ([FAQ.md](FAQ.md#the-evaluation)). The baseline is the best of 50 pairs of seeds, and the alternative baseline the
-  best of ten seeds. The spread between seeds bounds what such a choice can gain: over its 50 pairs of seeds the
+* **Choosing settings or trained models by their test score is allowed, for every team alike.** The test labels are
+  public, so we could neither prevent nor check it. Choosing among trained models is a choice and never training, and on
+  its own it sets no record (section 3). In practice you train your final recipe with several seeds at home, score each
+  model on the test block, and write the seed of the model you chose into your pipeline. Our run trains that one model
+  again, and ends with your weights only if your training gives the same results on our computer. Otherwise our run is
+  like another seed. On the CPU, training can give the same results on other computers with an Intel processor. On an
+  AMD processor, our training runs with PyTorch gave other weights. On a GPU, only the same GPU model gives the same
+  results ([FAQ.md](FAQ.md#the-evaluation)). The baseline is the best of 50 pairs of seeds, and the alternative baseline
+  the best of ten seeds. The spread between seeds bounds what such a choice can gain: over its 50 pairs of seeds the
   recipe of the baseline gives 0.648 to 0.726, with a mean of 0.705. While you develop, compare your ideas on the
   validation block.
 * **Adaptation while decoding** is allowed only when the circuit does it, so that it is paid for in power.
@@ -208,11 +209,11 @@ rules, and on changes to these rules.
 
 ## 6. What you submit
 
-A public git repository of its own, with the same folders and files as
-[`submission_template/`](submission_template/) at its top, under an open licence. Send its address and the commit
-hash to **info@neat-symposium.org**. We check the files and add the submission to the list on the leaderboard page.
-If something is missing, we tell you as soon as possible. We process submissions in the order in which they arrive.
-The repository contains:
+A public git repository of its own, with the same folders and files as [`submission_template/`](submission_template/) at
+its top, under an open licence. Send its address and the commit hash to **info@neat-symposium.org**. We check the files
+and add the submission to the queue on the leaderboard page, with the name of its design and a link to the commit. If
+something is missing, we tell you as soon as possible. We process submissions in the order in which they arrive. The
+repository contains:
 
 * **`submission.json`**: the name of the team; a short name of the design; the list of Verilog files; the clock
   period; the utilisation; the SRAM22 blocks, if any; the two commands of the pipeline; and the read-out constants
@@ -350,8 +351,9 @@ home ([evaluate/README.md](evaluate/README.md)).
 6. **Power**, on the 5000-bin windows of the three sessions. The outputs of the routed circuit must equal those of
    your Verilog.
 7. **Tables.** We store the evaluated files with their report in `submissions/<id>/`, also for an entry that is not
-   eligible. An eligible entry is added to the tables of the leaderboard. For a record, the note `EVALUATION.md` in
-   that folder also explains in brief how the design set it.
+   eligible. The note `EVALUATION.md` in that folder also explains the design in brief. We review each evaluation
+   before we publish it: until then, the submission is "in review" in the queue. After the review, an eligible entry
+   is added to the tables of the leaderboard.
 
 A simulation that does not end is stopped, and the entry is then not eligible. The limits are 1 hour plus 2
 seconds per bin for the simulation of the Verilog and of the synthesis view, 1 hour plus 60 seconds per bin for the
@@ -397,3 +399,4 @@ force when it arrived. An error in the flow or in the scripts is corrected for e
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 1 December 2026 | the first public version |
+| 1.1 | 4 December 2026 | the settings of a network and of its training may also be chosen by the test score (sections 1 and 5); the leaderboard shows the queue, with the design of each submission and a link to its commit, and an evaluated entry is published after our review (sections 3, 6 and 8); `submission.json` is published whole, with `contact` (section 6); the note `EVALUATION.md` describes each design in brief (section 8) |

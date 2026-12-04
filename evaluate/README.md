@@ -24,9 +24,9 @@ The rest of this page describes our side. You do not need it for a first submiss
 
 1. Your e-mail arrives. We give the submission an id and check the files of your repository, with the first command
    of the table above. Nothing of your code runs in this check. We tell you as soon as possible when something is
-   missing. Then we add the submission to the list of received submissions, with its arrival time, and publish the
-   list on the [leaderboard page](../LEADERBOARD.md). A submission of the same team that still waits becomes
-   "replaced".
+   missing. Then we add the submission to the queue, with its arrival time, the name of its design and a link to the
+   commit, and publish the queue on the [leaderboard page](../LEADERBOARD.md). A submission of the same team that
+   still waits becomes "replaced".
 2. When it is its turn, we run `submit.sh`. The script
    - clones your repository at the commit and takes the files that git tracks;
    - checks them again. A repository that fails is refused here, before any of its code runs;
@@ -34,12 +34,13 @@ The rest of this page describes our side. You do not need it for a first submiss
    - copies what the evaluation uses and keeps: `pipeline/`, `rtl/`, `submission.json`, the description and the
      licence file. If our training gave other files than yours, the copy holds ours;
    - evaluates this copy (`evaluate.sh`);
-   - writes the entry, stores the copy with its report in `submissions/<id>/`, and makes the leaderboard page
-     again.
-3. The committee reads your pipeline and the report, and we commit the result and write to you. For a record, we
-   add to the note `EVALUATION.md` a short description of how the design set it. When the committee finds that an
-   entry differs from an earlier one only in its seeds or in its choice among trained models, the entry records this
-   and is listed among the other eligible entries.
+   - writes the entry and stores the copy with its report in `submissions/<id>/`. The submission is then "in
+     review" in the queue.
+3. We review the result: we read your pipeline and the report, and we add to the note `EVALUATION.md` a short
+   description of your design, which a reader can follow in five minutes. Then we publish the entry, with its place
+   in the tables, and write to you. When the committee finds that an entry differs from an earlier one only in its
+   seeds or in its choice among trained models, the entry records this and is listed among the other eligible
+   entries.
 
 An entry that is not eligible is stored in `submissions/` too, but not listed in the tables.
 
@@ -133,9 +134,9 @@ The report also lists every file over 1 MB and every binary file in `pipeline/` 
 | `lint_constants.py <submission.json>` | the list for the committee (above) |
 | `zero_image.py <image> <out>` | the image of zeros for the zero-image run, which the committee looks at |
 | `compare_outputs.py <out.txt> <out.txt> -o <result.json>` | compares two output files line by line |
-| `received.py add`, `status`, `start`, `get` | keeps the list of received submissions (`leaderboard/received.json`): a new submission (`--organisers` for one of our own), a new status, the start of an evaluation, one field |
+| `received.py add`, `set`, `status`, `start`, `get` | keeps the queue, the list of received submissions (`leaderboard/received.json`): a new submission with its design, repository and commit (`--organisers` for one of our own), a correction of these fields, a new status (waiting, in evaluation, in review, evaluated, replaced, withdrawn or refused), the start of an evaluation, one field |
 | `submit.sh <git url> <commit> <id>` | everything we do with one submission (above); with `--check-only` the check of the files alone, which we run when a submission arrives |
 | `entry.py`, `evaluation_note.py` | write the leaderboard entry and the note `EVALUATION.md` of an evaluated submission |
-| `leaderboard.py` | makes `LEADERBOARD.md` from the entries, the list of received submissions and the note `leaderboard/notice.md` |
+| `leaderboard.py` | makes `LEADERBOARD.md` from the entries, the list of received submissions and the note `leaderboard/notice.md`; an entry in review is not listed yet |
 
 Every script explains its arguments with `--help`.

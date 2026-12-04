@@ -5,10 +5,12 @@
 # Usage: evaluate/submit.sh [--check-only] <git url> <commit> <id>   (--help explains it)
 # <id> must be in leaderboard/received.json (evaluate/received.py add), waiting, or in evaluation when a stopped run is
 # repeated; the list gives the arrival time, and the status follows the run. Working files and logs stay in
-# work/submit/<id>/. Nothing is committed: review, then commit the entry, the list, the page and the folder.
+# work/submit/<id>/. Nothing is committed: the run ends with the submission in review. After the review, set it
+# evaluated (evaluate/received.py status <id> evaluated), make the page again (evaluate/leaderboard.py), and commit the
+# entry, the list, the page and the folder.
 # With --check-only the script stops after the check of the files: the step for a newly arrived e-mail, before the
 # submission is added to the list (evaluate/received.py add), so that the team hears when something is missing.
-# It prints the team name of submission.json, which is the name to give to received.py add.
+# It prints the command for received.py add, with the team name and the design of submission.json.
 # The rules: RULES.md, section 8; each step: evaluate/README.md.
 set -euo pipefail
 usage() {          # <exit status>
@@ -95,8 +97,12 @@ print(name(sys.argv[1]) == name(sys.argv[2]))' "$TEAM_LISTED" "$NAMED")"
 fi
 if $CHECK_ONLY; then
   echo "==== $ID: the files pass the check. The team is \"$NAMED\"."
-  $LISTED ||
-    echo "     Add the submission to the list: evaluate/received.py add $ID --team \"$NAMED\" --received <time>"
+  if ! $LISTED; then
+    DESIGN="$("$NEAT_PYTHON" -c 'import json, shlex, sys
+print(shlex.quote(json.load(open(sys.argv[1])).get("design", "")))' "$FILES/submission.json")"
+    echo "     Add the submission to the list: evaluate/received.py add $ID --team \"$NAMED\" --received <time>" \
+         "--design $DESIGN --repository $URL --commit $COMMIT"
+  fi
   exit 0
 fi
 ORGANISERS="$("$NEAT_PYTHON" "$E/received.py" get "$ID" organisers)"        # true: an entry of the organisers
@@ -149,7 +155,8 @@ cp -a "$EVALUATED" "$DIR"                       # holds no evaluation/ or EVALUA
 mkdir -p "$DIR/evaluation"
 cp "$WORK/eval/results.json" "$WORK/eval/report.md" "$REGEN" "$DIR/evaluation/"
 "$NEAT_PYTHON" "$E/evaluation_note.py" "$NEAT_ROOT/leaderboard/entries/$ID.json" "$DIR/EVALUATION.md"
-"$NEAT_PYTHON" "$E/received.py" status "$ID" evaluated > /dev/null
+"$NEAT_PYTHON" "$E/received.py" status "$ID" "in review" > /dev/null
 "$NEAT_PYTHON" "$E/leaderboard.py"
-echo "==== done: review leaderboard/entries/$ID.json, leaderboard/received.json, LEADERBOARD.md and submissions/$ID/," \
-     "then commit"
+echo "==== done: $ID is in review. Review leaderboard/entries/$ID.json and submissions/$ID/, add the description of" \
+     "the design to submissions/$ID/EVALUATION.md, set the status (evaluate/received.py status $ID evaluated), make" \
+     "the page again (evaluate/leaderboard.py), then commit"
