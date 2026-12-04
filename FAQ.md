@@ -13,8 +13,8 @@ No. You take part by sending a submission. There is no deadline.
 No. The flow ends at the layout and its timing analysis. The accuracy and the power come from simulation.
 
 **How good is the starter design?**
-It reaches R² 0.408 at 0.59 µW. The record is 0.726. The starter design uses 6 % of the power limit, so there is
-room to grow.
+It reaches R² 0.408 at 0.59 µW. The baseline, the first record, reaches 0.726. The starter design uses 6 % of the
+power limit, so there is room to grow.
 
 **Do I need a GPU?**
 No. All three of our designs train on the CPU: the starter design in 20 seconds, the alternative baseline in about

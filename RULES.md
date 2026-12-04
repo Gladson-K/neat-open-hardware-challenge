@@ -119,9 +119,8 @@ ways:
   for less energy is progress in the sense of this challenge. It also keeps the leaderboard alive once the accuracy
   saturates: the best published decoders on these recordings reach about the level of the baseline.
 
-The baseline is the first record, with a score of 0.7259 at 5.99 µW. So the first record of a team needs a score
-of 0.736 or more, or at least the score of the baseline at 5.38 µW or less. The leaderboard page always shows
-what the next record needs. The comparison itself uses the unrounded numbers.
+The baseline is the first record, with a score of 0.7259 at 5.99 µW. The leaderboard page always shows the current
+record and what the next record needs. The comparison itself uses the unrounded numbers.
 
 **A record must change the design or the training.** An entry that differs from an earlier entry only in its seeds,
 or in which of its trained models it ships, sets no record and goes to the second table. In doubtful cases the
