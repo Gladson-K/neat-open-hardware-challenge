@@ -9,6 +9,12 @@
   "id": "smallwave_1",
   "team": "smallwave",
   "received": "2026-12-04T06:59:15Z",
+  "status": "in evaluation"
+ },
+ {
+  "id": "masiha_1",
+  "team": "MASIHA",
+  "received": "2026-12-04T08:40:45Z",
   "status": "waiting"
  }
 ]
