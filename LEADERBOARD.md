@@ -2,15 +2,16 @@
 
 Prizes are being awarded for new records.
 
-**Current record: 0.7259 at 5.99 µW (baseline).** The next record needs a score of 0.736 or more, or at least the record's score at 5.38 µW or less. The comparison uses the unrounded numbers.
+**Current record: 0.7447 at 6.37 µW (J.d'Arc).** The next record needs a score of 0.755 or more, or at least the record's score at 5.73 µW or less. The comparison uses the unrounded numbers.
 
 ## Records
 
-The records, in the order in which they were set. The last row is the current record. A record is an eligible entry that scores at least 0.01 above the record before it, or that matches its score with at most 90 % of its power ([RULES.md](RULES.md), section 3). A provisional record can still be replaced by a submission that arrived before it and waits for its evaluation.
+The records, in the order in which they were set. The last row is the current record. A record is an eligible entry that scores at least 0.01 above the record before it, or that matches its score with at most 90 % of its power ([RULES.md](RULES.md), section 3). A provisional record can still be replaced by a submission that arrived before it and waits for its evaluation or for our review.
 
 | evaluated | team | design | score R² | power µW | cells | area mm² (utilisation) | clock | improvement |
 |---|---|---|---|---|---|---|---|---|
-| 2026-11-30 | baseline | [recurrent SNN 96-256-2, hardwired hidden layers, read-out in flip-flops](submissions/baseline/) | 0.7259 | 5.99 | 260 250 | 7.13 (20 %) | 5 MHz | first record |
+| 2026-11-30 | baseline | [recurrent SNN 96-256-2, hardwired hidden layers, read-out in flip-flops](submissions/baseline/EVALUATION.md) | 0.7259 | 5.99 | 260 250 | 7.13 (20 %) | 5 MHz | first record |
+| 2026-12-03 | J.d'Arc | [GamAM-MLP (Delta-Event PoT3)](submissions/jdarc_1/EVALUATION.md) | 0.7447 | 6.37 | 180 754 | 5.96 (20 %) | 5 MHz | +0.019 R² |
 
 ## Other eligible entries
 
@@ -18,19 +19,27 @@ Every other eligible entry, ordered by score. Different approaches have merit be
 
 | evaluated | team | design | score R² | power µW | cells | area mm² (utilisation) | clock |
 |---|---|---|---|---|---|---|---|
-| 2026-11-30 | alternative baseline † | [recurrent SNN 96-96-2, input weights of 80 neurons in SRAM22, latch read-out](submissions/alternative_baseline/) | 0.6489 | 7.59 | 61 831 | 2.98 (20 %) | 5 MHz |
+| 2026-11-30 | alternative baseline † | [recurrent SNN 96-96-2, input weights of 80 neurons in SRAM22, latch read-out](submissions/alternative_baseline/EVALUATION.md) | 0.6489 | 7.59 | 61 831 | 2.98 (20 %) | 5 MHz |
 
 † entry of the organisers: listed, sets no record and wins no prize.
 
-## Received submissions
+## The queue
 
-Every submission we received, newest first. A team has one submission waiting at a time: a newer one replaces it.
+The submissions that wait for their evaluation, are in evaluation, or are evaluated and in our review, in the order in which they arrived. We evaluate them in this order. The name of a design links to the team's repository at the submitted commit. After the review, an eligible entry moves to the tables above. A team has one submission waiting at a time: a newer one replaces it.
 
-| received (UTC) | team | status |
-|---|---|---|
-| 2026-12-04 08:40:45 | MASIHA | waiting |
-| 2026-12-04 06:59:15 | smallwave | in evaluation |
-| 2026-12-03 13:34:19 | J.d'Arc | in evaluation |
+| received (UTC) | team | design | status |
+|---|---|---|---|
+| 2026-12-04 06:59:15 | smallwave | [SNN-3x80: recurrent SNN 96-240-2, three networks of 80, weights x8](https://github.com/joeldanphilip/neat-submission/tree/a119420929f1b074275f77764edafeeb4002406c) | in review |
+| 2026-12-04 08:40:45 | MASIHA | [sparse recurrent SNN 96-288-2, coarse weights, one clock gate per neuron](https://github.com/aminyld/MASIHA/tree/c5b35c09d9e928a38f1308e232e0fb653360b680) | in evaluation |
+| 2026-12-04 12:26:10 | smallwave | [SNN-FB: 3x80 recurrent SNN + filter-bank PoT net, joint integer read-out](https://github.com/joeldanphilip/neat-submission/tree/346d5d8cbf0ebd22da6f0d815fb40355822236c1) | waiting |
+
+## Earlier submissions
+
+Every other submission we received, newest first.
+
+| received (UTC) | team | design | status |
+|---|---|---|---|
+| 2026-12-03 13:34:19 | J.d'Arc | [GamAM-MLP (Delta-Event PoT3)](https://github.com/bochencs/neat-gamam-pot3/tree/6d2ed863b21c007bbc6e80ac60e2376f36558513) | [evaluated](submissions/jdarc_1/EVALUATION.md) |
 
 ## How to read the columns
 
@@ -40,4 +49,4 @@ Every submission we received, newest first. A team has one submission waiting at
 - **area**: the area of the die, with the utilisation at which it was placed.
 - **clock**: the clock frequency while the circuit works.
 
-The name of a design links to its evaluated files and to the report of its evaluation.
+The name of a design links to the note on its evaluation, in the folder of its evaluated files. The note also explains the design in brief.

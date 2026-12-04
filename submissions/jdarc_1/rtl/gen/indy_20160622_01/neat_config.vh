@@ -1,0 +1,14 @@
+`define NEAT_H1  96
+`define NEAT_H2  48
+`define NEAT_K0  3
+`define NEAT_K1  4
+`define NEAT_K2  5
+`define NEAT_K3  6
+`define NEAT_K4  8
+`define NEAT_Q0  8
+`define NEAT_Q1  7
+`define NEAT_Q2  7
+`define NEAT_Q3  6
+`define NEAT_RK3 3
+`define NEAT_RK5 5
+`define NEAT_KHP 11

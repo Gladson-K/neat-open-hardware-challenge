@@ -1,0 +1,49 @@
+{
+ "id": "jdarc_1",
+ "team": "J.d'Arc",
+ "members": [
+  "Bo Chen"
+ ],
+ "repository": "https://github.com/bochencs/neat-gamam-pot3",
+ "commit": "6d2ed863b21c007bbc6e80ac60e2376f36558513",
+ "folder": "submissions/jdarc_1",
+ "organisers": false,
+ "baseline": false,
+ "received": "2026-12-03T13:34:19Z",
+ "evaluated": "2026-12-03",
+ "design": "GamAM-MLP (Delta-Event PoT3)",
+ "clock_period_ns": 200,
+ "score_r2_mean": 0.7446939741882564,
+ "p_avg_uW_mean": 6.371247938115492,
+ "cells": 180754,
+ "cell_area_um2": 1710960,
+ "die_area_um2": 5960380,
+ "utilisation_pct": 20,
+ "eligible": true,
+ "problems": [],
+ "regeneration": {
+  "indy_20160622_01": "identical",
+  "indy_20160630_01": "identical",
+  "indy_20170131_02": "identical"
+ },
+ "regenerated_copy_evaluated": false,
+ "no_record": null,
+ "sessions": {
+  "indy_20160622_01": {
+   "r2": 0.8044195697177728,
+   "p_avg_uW": 7.086237333413671,
+   "e_bin_nJ": 28.344949333654682
+  },
+  "indy_20160630_01": {
+   "r2": 0.6585005640645404,
+   "p_avg_uW": 5.973543482125059,
+   "e_bin_nJ": 23.894173928500237
+  },
+  "indy_20170131_02": {
+   "r2": 0.771161788782456,
+   "p_avg_uW": 6.053962998807749,
+   "e_bin_nJ": 24.215851995230995
+  }
+ },
+ "challenge_commit": "v1.0-2-g480bb44"
+}
