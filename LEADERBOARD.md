@@ -28,7 +28,8 @@ Every submission we received, newest first. A team has one submission waiting at
 
 | received (UTC) | team | status |
 |---|---|---|
-| 2026-12-03 13:34:19 | J.d'Arc | waiting |
+| 2026-12-04 06:59:15 | smallwave | waiting |
+| 2026-12-03 13:34:19 | J.d'Arc | in evaluation |
 
 ## How to read the columns
 

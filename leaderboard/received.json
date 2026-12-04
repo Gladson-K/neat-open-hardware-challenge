@@ -3,6 +3,12 @@
   "id": "jdarc_1",
   "team": "J.d'Arc",
   "received": "2026-12-03T13:34:19Z",
+  "status": "in evaluation"
+ },
+ {
+  "id": "smallwave_1",
+  "team": "smallwave",
+  "received": "2026-12-04T06:59:15Z",
   "status": "waiting"
  }
 ]
