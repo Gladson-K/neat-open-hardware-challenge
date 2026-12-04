@@ -16,11 +16,16 @@ submission: waiting, in evaluation, evaluated, replaced (the team sent a newer o
 (by the team) or refused (it failed the check before anything of it ran). start is the first step of
 evaluate/submit.sh: the submission must be waiting, or in evaluation when a stopped run is repeated; it is set in
 evaluation and its arrival time is printed.
+A change reads and writes the list under a lock on the file, so that two scripts that change it at the same moment
+wait for each other and no change is lost.
 """
 import argparse
+import fcntl
 import json
+import os
 import re
 import sys
+from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 
@@ -32,12 +37,30 @@ TIME = "%Y-%m-%dT%H:%M:%SZ"
 
 
 def load(path):
-    """The list, [] when the file does not exist."""
-    return json.loads(path.read_text()) if path.exists() else []
+    """The list, [] when the file does not exist or is empty; read under a shared lock, so never half written."""
+    if not path.exists():
+        return []
+    with open(path, encoding="utf-8") as f:
+        fcntl.flock(f, fcntl.LOCK_SH)
+        text = f.read()
+    return json.loads(text) if text.strip() else []
 
 
-def save(path, items):
-    path.write_text(json.dumps(items, indent=1, ensure_ascii=False) + "\n")
+@contextmanager
+def changed(path):
+    """The list to change, read and written again under an exclusive lock on the file. Nothing is written when the
+    change stops with an error."""
+    with open(path, "a+", encoding="utf-8") as f:                     # created when it does not exist
+        fcntl.flock(f, fcntl.LOCK_EX)
+        f.seek(0)
+        text = f.read()
+        items = json.loads(text) if text.strip() else []
+        yield items
+        f.seek(0)
+        f.truncate()
+        f.write(json.dumps(items, indent=1, ensure_ascii=False) + "\n")
+        f.flush()
+        os.fsync(f.fileno())
 
 
 def find(items, sid):
@@ -89,33 +112,32 @@ def main():
     get.add_argument("field", choices=("team", "received", "status", "organisers"), help="the field")
     a = ap.parse_args()
 
-    items = load(a.file)
-    if a.action == "add":
-        if any(item["id"] == a.id for item in items):
-            sys.exit(f"received.py: {a.id} is already in the list of received submissions")
-        for item in items:
-            if item["status"] == "waiting" and same_team(item["team"], a.team):
-                item["status"] = "replaced"
-                print(f"{item['id']}: replaced by {a.id}")
-        items.append({"id": a.id, "team": a.team, "received": a.received, "status": "waiting"})
-        if a.organisers:
-            items[-1]["organisers"] = True
-        print(f"{a.id}: waiting ({a.team}, received {a.received})")
-    elif a.action == "status":
-        find(items, a.id)["status"] = a.status
-        print(f"{a.id}: {a.status}")
-    elif a.action == "get":
-        value = find(items, a.id).get(a.field, False)
+    if a.action == "get":
+        value = find(load(a.file), a.id).get(a.field, False)
         print(str(value).lower() if a.field == "organisers" else value)
         return
-    else:
-        item = find(items, a.id)
-        if item["status"] not in PENDING:
-            sys.exit(f"received.py: {a.id} is {item['status']}; only a waiting submission, or one in evaluation, is "
-                     "evaluated")
-        item["status"] = "in evaluation"
-        print(item["received"])
-    save(a.file, items)
+    with changed(a.file) as items:
+        if a.action == "add":
+            if any(item["id"] == a.id for item in items):
+                sys.exit(f"received.py: {a.id} is already in the list of received submissions")
+            for item in items:
+                if item["status"] == "waiting" and same_team(item["team"], a.team):
+                    item["status"] = "replaced"
+                    print(f"{item['id']}: replaced by {a.id}")
+            items.append({"id": a.id, "team": a.team, "received": a.received, "status": "waiting"})
+            if a.organisers:
+                items[-1]["organisers"] = True
+            print(f"{a.id}: waiting ({a.team}, received {a.received})")
+        elif a.action == "status":
+            find(items, a.id)["status"] = a.status
+            print(f"{a.id}: {a.status}")
+        else:
+            item = find(items, a.id)
+            if item["status"] not in PENDING:
+                sys.exit(f"received.py: {a.id} is {item['status']}; only a waiting submission, or one in evaluation, "
+                         "is evaluated")
+            item["status"] = "in evaluation"
+            print(item["received"])
 
 
 if __name__ == "__main__":

@@ -270,10 +270,10 @@ the end. The committee may count teams that share members as one team.
 the licence file. The evaluation uses these files and nothing else of your repository. We keep them so that the
 tables stay reproducible when a repository disappears. When they are very large, we decide case by case how to keep
 them. These files are public and stay in the history of this repository, so put into them only what you are happy
-to publish. The tables show the name of the team. The names of its members are published with the entry when
-`submission.json` lists them (`members`), in `leaderboard/entries/<id>.json` and in `submissions/<id>/`. If you
-prefer not to publish the names, leave the field out and send the names in your e-mail. They are then known to the
-committee only.
+to publish. This includes `submission.json` as a whole, with the address in `contact` if you give one. The tables show
+the name of the team. The names of its members are published with the entry when `submission.json` lists them
+(`members`), in `leaderboard/entries/<id>.json` and in `submissions/<id>/`. If you prefer not to publish the names,
+leave the field out and send the names in your e-mail. They are then known to the committee only.
 
 ## 7. The flow
 
@@ -350,7 +350,8 @@ home ([evaluate/README.md](evaluate/README.md)).
 6. **Power**, on the 5000-bin windows of the three sessions. The outputs of the routed circuit must equal those of
    your Verilog.
 7. **Tables.** We store the evaluated files with their report in `submissions/<id>/`, also for an entry that is not
-   eligible. An eligible entry is added to the tables of the leaderboard.
+   eligible. An eligible entry is added to the tables of the leaderboard. For a record, the note `EVALUATION.md` in
+   that folder also explains in brief how the design set it.
 
 A simulation that does not end is stopped, and the entry is then not eligible. The limits are 1 hour plus 2
 seconds per bin for the simulation of the Verilog and of the synthesis view, 1 hour plus 60 seconds per bin for the

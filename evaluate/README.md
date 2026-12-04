@@ -36,9 +36,10 @@ The rest of this page describes our side. You do not need it for a first submiss
    - evaluates this copy (`evaluate.sh`);
    - writes the entry, stores the copy with its report in `submissions/<id>/`, and makes the leaderboard page
      again.
-3. The committee reads your pipeline and the report, and we commit the result and write to you. When the committee
-   finds that an entry differs from an earlier one only in its seeds or in its choice among trained models, the
-   entry records this and is listed among the other eligible entries.
+3. The committee reads your pipeline and the report, and we commit the result and write to you. For a record, we
+   add to the note `EVALUATION.md` a short description of how the design set it. When the committee finds that an
+   entry differs from an earlier one only in its seeds or in its choice among trained models, the entry records this
+   and is listed among the other eligible entries.
 
 An entry that is not eligible is stored in `submissions/` too, but not listed in the tables.
 

@@ -139,9 +139,9 @@ def area(entry):
 
 
 def row(entry, extra):
-    """One table row; the design links to the entry's folder in submissions/ (its files and EVALUATION.md)."""
+    """One table row; the design links to the note EVALUATION.md in the entry's folder in submissions/."""
     team = text(entry["team"]) + (f" {DAGGER}" if organisers_only(entry) else "")
-    design = f"[{text(entry.get('design', ''))}]({entry['folder']}/)"
+    design = f"[{text(entry.get('design', ''))}]({entry['folder']}/EVALUATION.md)"
     cells = entry.get("cells")
     cells = "-" if cells is None else f"{cells:,}".replace(",", " ")                 # 61 876
     return "| " + " | ".join([entry["evaluated"], team, design, number(entry["score_r2_mean"], 4),
@@ -204,7 +204,8 @@ def main():
               "- **cells**: the standard cells of the layout, tap and fill cells not counted.",
               "- **area**: the area of the die, with the utilisation at which it was placed.",
               "- **clock**: the clock frequency while the circuit works.", "",
-              "The name of a design links to its evaluated files and to the report of its evaluation."]
+              "The name of a design links to the note on its evaluation, in the folder of its evaluated files. "
+              "For a record, the note also explains in brief how the design set it."]
     (a.out / "LEADERBOARD.md").write_text("\n".join(lines) + "\n")
     print(f"records: {len(records)}, other eligible entries: {len(others)}, received submissions: {len(received)} -> "
           f"{a.out / 'LEADERBOARD.md'}")
