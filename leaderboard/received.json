@@ -39,7 +39,7 @@
   "id": "akshobhya_1",
   "team": "Akshobhya",
   "received": "2026-12-05T04:57:07Z",
-  "status": "waiting",
+  "status": "in evaluation",
   "design": "Recurrent SNN 96-256-2: ABC-searched neuron netlists, 7x32 one-hot row select",
   "repository": "https://github.com/noahwithoutark22/neat-submission-akshobhya",
   "commit": "73fc299e365611bd81da5f418443667d7b5d80c3"
