@@ -43,5 +43,14 @@
   "design": "Recurrent SNN 96-256-2: ABC-searched neuron netlists, 7x32 one-hot row select",
   "repository": "https://github.com/noahwithoutark22/neat-submission-akshobhya",
   "commit": "73fc299e365611bd81da5f418443667d7b5d80c3"
+ },
+ {
+  "id": "ks2_1",
+  "team": "KS^2",
+  "received": "2026-12-04T15:44:29Z",
+  "status": "waiting",
+  "design": "recurrent SNN 96-256-2, spike-rate-penalised training, shared ROM row decoders",
+  "repository": "https://github.com/Krithik4/neat-ks2-decoder",
+  "commit": "c73c9ae706eca5c37befe565fbc017bfe85a3405"
  }
 ]
