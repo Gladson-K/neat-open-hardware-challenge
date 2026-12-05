@@ -21,7 +21,7 @@
   "id": "masiha_1",
   "team": "MASIHA",
   "received": "2026-12-04T08:40:45Z",
-  "status": "in review",
+  "status": "evaluated",
   "design": "sparse recurrent SNN 96-288-2, coarse weights, one clock gate per neuron",
   "repository": "https://github.com/aminyld/MASIHA",
   "commit": "c5b35c09d9e928a38f1308e232e0fb653360b680"

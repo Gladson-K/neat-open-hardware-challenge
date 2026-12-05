@@ -1,0 +1,47 @@
+{
+ "id": "masiha_1",
+ "team": "MASIHA",
+ "members": [],
+ "repository": "https://github.com/aminyld/MASIHA",
+ "commit": "c5b35c09d9e928a38f1308e232e0fb653360b680",
+ "folder": "submissions/masiha_1",
+ "organisers": false,
+ "baseline": false,
+ "received": "2026-12-04T08:40:45Z",
+ "evaluated": "2026-12-05",
+ "design": "sparse recurrent SNN 96-288-2, coarse weights, one clock gate per neuron",
+ "clock_period_ns": 200,
+ "score_r2_mean": 0.7382922445272424,
+ "p_avg_uW_mean": 3.611363322394661,
+ "cells": 162388,
+ "cell_area_um2": 1584260,
+ "die_area_um2": 5814120,
+ "utilisation_pct": 20,
+ "eligible": true,
+ "problems": [],
+ "regeneration": {
+  "indy_20160622_01": "identical",
+  "indy_20160630_01": "identical",
+  "indy_20170131_02": "identical"
+ },
+ "regenerated_copy_evaluated": false,
+ "no_record": null,
+ "sessions": {
+  "indy_20160622_01": {
+   "r2": 0.7794436117160506,
+   "p_avg_uW": 4.218761169303937,
+   "e_bin_nJ": 16.875044677215747
+  },
+  "indy_20160630_01": {
+   "r2": 0.6653087144394061,
+   "p_avg_uW": 3.269876213005508,
+   "e_bin_nJ": 13.079504852022032
+  },
+  "indy_20170131_02": {
+   "r2": 0.7701244074262708,
+   "p_avg_uW": 3.345452584874538,
+   "e_bin_nJ": 13.38181033949815
+  }
+ },
+ "challenge_commit": "v1.0-5-g3ea5c4c"
+}
