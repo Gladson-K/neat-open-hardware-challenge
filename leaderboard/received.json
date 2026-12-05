@@ -34,5 +34,14 @@
   "design": "SNN-FB: 3x80 recurrent SNN + filter-bank PoT net, joint integer read-out",
   "repository": "https://github.com/joeldanphilip/neat-submission",
   "commit": "346d5d8cbf0ebd22da6f0d815fb40355822236c1"
+ },
+ {
+  "id": "akshobhya_1",
+  "team": "Akshobhya",
+  "received": "2026-12-05T04:57:07Z",
+  "status": "waiting",
+  "design": "Recurrent SNN 96-256-2: ABC-searched neuron netlists, 7x32 one-hot row select",
+  "repository": "https://github.com/noahwithoutark22/neat-submission-akshobhya",
+  "commit": "73fc299e365611bd81da5f418443667d7b5d80c3"
  }
 ]
