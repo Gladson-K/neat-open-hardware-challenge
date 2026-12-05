@@ -30,8 +30,8 @@ The submissions that wait for their evaluation, are in evaluation, or are evalua
 | received (UTC) | team | design | status |
 |---|---|---|---|
 | 2026-12-04 06:59:15 | smallwave | [SNN-3x80: recurrent SNN 96-240-2, three networks of 80, weights x8](https://github.com/joeldanphilip/neat-submission/tree/a119420929f1b074275f77764edafeeb4002406c) | in review |
-| 2026-12-04 08:40:45 | MASIHA | [sparse recurrent SNN 96-288-2, coarse weights, one clock gate per neuron](https://github.com/aminyld/MASIHA/tree/c5b35c09d9e928a38f1308e232e0fb653360b680) | in evaluation |
-| 2026-12-04 12:26:10 | smallwave | [SNN-FB: 3x80 recurrent SNN + filter-bank PoT net, joint integer read-out](https://github.com/joeldanphilip/neat-submission/tree/346d5d8cbf0ebd22da6f0d815fb40355822236c1) | waiting |
+| 2026-12-04 08:40:45 | MASIHA | [sparse recurrent SNN 96-288-2, coarse weights, one clock gate per neuron](https://github.com/aminyld/MASIHA/tree/c5b35c09d9e928a38f1308e232e0fb653360b680) | in review |
+| 2026-12-04 12:26:10 | smallwave | [SNN-FB: 3x80 recurrent SNN + filter-bank PoT net, joint integer read-out](https://github.com/joeldanphilip/neat-submission/tree/346d5d8cbf0ebd22da6f0d815fb40355822236c1) | in evaluation |
 
 ## Earlier submissions
 

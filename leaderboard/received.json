@@ -21,7 +21,7 @@
   "id": "masiha_1",
   "team": "MASIHA",
   "received": "2026-12-04T08:40:45Z",
-  "status": "in evaluation",
+  "status": "in review",
   "design": "sparse recurrent SNN 96-288-2, coarse weights, one clock gate per neuron",
   "repository": "https://github.com/aminyld/MASIHA",
   "commit": "c5b35c09d9e928a38f1308e232e0fb653360b680"
@@ -30,7 +30,7 @@
   "id": "smallwave_2",
   "team": "smallwave",
   "received": "2026-12-04T12:26:10Z",
-  "status": "waiting",
+  "status": "in evaluation",
   "design": "SNN-FB: 3x80 recurrent SNN + filter-bank PoT net, joint integer read-out",
   "repository": "https://github.com/joeldanphilip/neat-submission",
   "commit": "346d5d8cbf0ebd22da6f0d815fb40355822236c1"
