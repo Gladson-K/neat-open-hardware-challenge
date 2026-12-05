@@ -20,9 +20,7 @@ Every other eligible entry, ordered by score. Different approaches have merit be
 | evaluated | team | design | score R² | power µW | cells | area mm² (utilisation) | clock |
 |---|---|---|---|---|---|---|---|
 | 2026-12-05 | MASIHA | [sparse recurrent SNN 96-288-2, coarse weights, one clock gate per neuron](submissions/masiha_1/EVALUATION.md) | 0.7383 | 3.61 | 162 388 | 5.81 (20 %) | 5 MHz |
-| 2026-11-30 | alternative baseline † | [recurrent SNN 96-96-2, input weights of 80 neurons in SRAM22, latch read-out](submissions/alternative_baseline/EVALUATION.md) | 0.6489 | 7.59 | 61 831 | 2.98 (20 %) | 5 MHz |
-
-† entry of the organisers: listed, sets no record and wins no prize.
+| 2026-11-30 | alternative baseline (organisers) | [recurrent SNN 96-96-2, input weights of 80 neurons in SRAM22, latch read-out](submissions/alternative_baseline/EVALUATION.md) | 0.6489 | 7.59 | 61 831 | 2.98 (20 %) | 5 MHz |
 
 ## The queue
 

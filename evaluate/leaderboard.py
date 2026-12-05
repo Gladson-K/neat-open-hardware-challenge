@@ -42,7 +42,7 @@ MARGIN = 0.01          # accuracy record: score >= record score + MARGIN
 POWER_RATIO = 0.9      # power record: score >= record score and power <= POWER_RATIO x record power
 POWER_CAP_UW = 10.0
 HEADER = ["evaluated", "team", "design", "score R²", "power µW", "cells", "area mm² (utilisation)", "clock"]
-DAGGER = "†"
+MARK = "(organisers)"  # after the team name of an entry of the organisers (RULES.md, section 4)
 
 
 def load_entries(folder):
@@ -142,7 +142,7 @@ def area(entry):
 
 def row(entry, extra):
     """One table row; the design links to the note EVALUATION.md in the entry's folder in submissions/."""
-    team = text(entry["team"]) + (f" {DAGGER}" if organisers_only(entry) else "")
+    team = text(entry["team"]) + (f" {MARK}" if organisers_only(entry) else "")
     design = f"[{text(entry.get('design', ''))}]({entry['folder']}/EVALUATION.md)"
     cells = entry.get("cells")
     cells = "-" if cells is None else f"{cells:,}".replace(",", " ")                 # 61 876
@@ -166,7 +166,7 @@ def design_link(item):
 def submission_rows(items):
     """Rows of received submissions; an evaluated one links to its note EVALUATION.md."""
     return [f"| {item['received'].replace('T', ' ').rstrip('Z')} | {text(item['team'])}"
-            + (f" {DAGGER}" if item.get("organisers") else "") + f" | {design_link(item)} | "
+            + (f" {MARK}" if item.get("organisers") else "") + f" | {design_link(item)} | "
             + (f"[evaluated](submissions/{item['id']}/EVALUATION.md)" if item["status"] == "evaluated"
                else item["status"]) + " |" for item in items]
 
@@ -223,8 +223,6 @@ def main():
               "Every other eligible entry, ordered by score. Different approaches have merit beyond the score. All "
               "of them are published, and all teams are invited to the summary paper.", ""]
     lines += table(HEADER, [row(e, []) for e in others], "*no entries yet*")
-    if any(organisers_only(e) for e in others):
-        lines += ["", f"{DAGGER} entry of the organisers: listed, sets no record and wins no prize."]
     lines += ["", "## The queue", "",
               "The submissions that wait for their evaluation, are in evaluation, or are evaluated and in our "
               "review, in the order in which they arrived. We start their evaluations in this order. The name of a "
