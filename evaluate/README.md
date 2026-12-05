@@ -9,7 +9,7 @@ Four commands, from the cheapest to the most expensive. `mysub` is your submissi
 
 | Command | What it tells you | How long |
 |---|---|---|
-| `evaluate/subm.py --check mysub` | whether `submission.json`, the folders and files, and the Verilog are accepted, and whether the licence file and the description are there | seconds |
+| `evaluate/subm.py --check mysub` | whether `submission.json`, the folders and files, and the Verilog are accepted, whether the licence file and the description are there, and which pictures of `README.md` we would not keep | seconds |
 | `evaluate/evaluate.sh mysub work/eval --skip-flow` | the score, real time and every check that needs no layout (it needs LibreLane and the PDK, for the synthesis view) | as long as the simulations of the three test blocks |
 | `evaluate/regenerate.sh mysub work/regen` | our retraining: whether your pipeline reproduces your files, in the sandbox, on data without the test block | as long as your training |
 | `evaluate/evaluate.sh mysub work/eval` | everything: also place and route, and the power | half an hour for the starter design, 17 hours for the baseline |
@@ -31,8 +31,9 @@ The rest of this page describes our side. You do not need it for a first submiss
    - clones your repository at the commit and takes the files that git tracks;
    - checks them again. A repository that fails is refused here, before any of its code runs;
    - trains your network again (`regenerate.sh`);
-   - copies what the evaluation uses and keeps: `pipeline/`, `rtl/`, `submission.json`, the description and the
-     licence file. If our training gave other files than yours, the copy holds ours;
+   - copies what the evaluation uses and keeps: `pipeline/`, `rtl/`, `submission.json`, the description with the
+     pictures that a `README.md` shows, and the licence file. If our training gave other files than yours, the copy
+     holds ours;
    - evaluates this copy (`evaluate.sh`);
    - writes the entry and stores the copy with its report in `submissions/<id>/`. The submission is then "in
      review" in the queue.

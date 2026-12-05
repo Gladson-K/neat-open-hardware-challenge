@@ -1,4 +1,4 @@
-# NEAT Open Hardware Challenge: the rules (version 1.1)
+# NEAT Open Hardware Challenge: the rules (version 1.2)
 
 An open challenge without a deadline: design the most accurate circuit that decodes the velocity of a finger from
 brain spikes, in real time, on at most 10 µW, on an open 130 nm process. Anyone may take part, alone or in a team,
@@ -34,7 +34,7 @@ We evaluate every submission with the scripts of this repository. They are the s
    ourselves and remove entries that deceive.
 9. **Who decides.** A committee of three organisers of the NEAT symposium (section 4). A member takes no part in
    decisions on entries of their own group.
-10. **Changes.** These are the rules of version 1.1. We announce changes in the Discussions of the repository and list
+10. **Changes.** These are the rules of version 1.2. We announce changes in the Discussions of the repository and list
     them at the end of this file.
 
 The sections below give the details. Two technical documents belong to the rules: [flow/README.md](flow/README.md)
@@ -209,10 +209,11 @@ rules, and on changes to these rules.
 ## 6. What you submit
 
 A public git repository of its own, with the same folders and files as [`submission_template/`](submission_template/) at
-its top, under an open licence. Send its address and the commit hash to **info@neat-symposium.org**. We check the files
-and add the submission to the queue on the leaderboard page, with the name of its design and a link to the commit. If
-something is missing, we tell you as soon as possible. We process submissions in the order in which they arrive. The
-repository contains:
+its top, under an open licence. Send its address and the commit hash to **info@neat-symposium.org**. If the e-mail names
+no commit, we take the newest commit of the branch that you name, or of the default branch, that was pushed before your
+e-mail, and tell you which one. We check the files and add the submission to the queue on the leaderboard page, with the
+name of its design and a link to the commit. If something is missing, we tell you as soon as possible. We process
+submissions in the order in which they arrive. The repository contains:
 
 * **`submission.json`**: the name of the team; a short name of the design; the list of Verilog files; the clock
   period; the utilisation; the SRAM22 blocks, if any; the two commands of the pipeline; and the read-out constants
@@ -266,14 +267,15 @@ of the new e-mail. You can also withdraw a submission while it waits. Once an ev
 the end. The committee may count teams that share members as one team.
 
 **What we keep, and names.** We keep the evaluated files of every evaluated commit in this repository, in
-`submissions/<id>/`, with the report of the evaluation: `pipeline/`, `rtl/`, `submission.json`, the description and
-the licence file. The evaluation uses these files and nothing else of your repository. We keep them so that the
-tables stay reproducible when a repository disappears. When they are very large, we decide case by case how to keep
-them. These files are public and stay in the history of this repository, so put into them only what you are happy
-to publish. This includes `submission.json` as a whole, with the address in `contact` if you give one. The tables show
-the name of the team. The names of its members are published with the entry when `submission.json` lists them
-(`members`), in `leaderboard/entries/<id>.json` and in `submissions/<id>/`. If you prefer not to publish the names,
-leave the field out and send the names in your e-mail. They are then known to the committee only.
+`submissions/<id>/`, with the report of the evaluation: `pipeline/`, `rtl/`, `submission.json`, the description with the
+pictures that a `README.md` shows from your repository (PNG, JPEG, GIF, SVG or WebP, up to 10 MB in all), and the
+licence file. The evaluation uses nothing else of your repository. We keep them so that the tables stay reproducible
+when a repository disappears. When they are very large, we decide case by case how to keep them. These files are public
+and stay in the history of this repository, so put into them only what you are happy to publish. This includes
+`submission.json` as a whole, with the address in `contact` if you give one. The tables show the name of the team. The
+names of its members are published with the entry when `submission.json` lists them (`members`), in
+`leaderboard/entries/<id>.json` and in `submissions/<id>/`. If you prefer not to publish the names, leave the field out
+and send the names in your e-mail. They are then known to the committee only.
 
 ## 7. The flow
 
@@ -399,3 +401,4 @@ force when it arrived. An error in the flow or in the scripts is corrected for e
 |---|---|---|
 | 1.0 | 1 December 2026 | the first public version |
 | 1.1 | 4 December 2026 | the settings of a network and of its training may also be chosen by the test score (sections 1 and 5); the leaderboard shows the queue, with the design of each submission and a link to its commit, and an evaluated entry is published after our review (sections 3, 6 and 8); `submission.json` is published whole, with `contact` (section 6); the note `EVALUATION.md` describes each design in brief (section 8) |
+| 1.2 | 5 December 2026 | an e-mail without a commit hash: we take the newest commit pushed before it; we also keep the pictures that a `README.md` shows (section 6) |

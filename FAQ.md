@@ -150,6 +150,21 @@ network than yours, as another seed would, unless you have the same GPU model. T
 your seed by its test score. Many small networks train on the CPU in minutes: all three of our designs do. Our
 computer has an Intel Core Ultra 9 285K, an NVIDIA GeForce RTX 4060 Ti with 8 GB and Ubuntu 24.04.
 
+**May I use other versions of LibreLane or of the other tools?**
+Use the versions of [`env/SETUP.md`](env/SETUP.md): LibreLane 3.0.16 and the tools that Nix fetches with it. Our numbers
+come from these versions, and they are the official ones. Another version builds another layout, with other buffers,
+another clock tree and other repairs of the hold timing. One team measured its design with newer versions, and its power
+differed from ours by 1.3 %. Ready-made tool collections, such as the IIC-OSIC-TOOLS container, often carry newer
+versions. The file `harden.json` of a run lists the versions that it used.
+
+With a newer LibreLane, `flow/harden.sh` may even reject every layout, with the message "the resolved configuration
+differs from the written one". This comes from a check of ours. `harden.sh` writes the configuration of the run, and
+LibreLane writes down the configuration that it really used, in `resolved.json`. The check compares the two, setting by
+setting, and rejects the run when one differs. A new version of LibreLane can rename or drop a setting, and a setting of
+ours could then be lost without anyone noticing. The check makes sure that every layout comes from the same flow. A
+development version of LibreLane 3.1 no longer writes `DRT_THREADS`, the number of threads of the router, into
+`resolved.json`. So the check rejects the run, even when the layout itself is fine.
+
 **Can I see exactly what you will run?**
 Yes. `evaluate/regenerate.sh` and `evaluate/evaluate.sh` are what we run, and
 [`evaluate/README.md`](evaluate/README.md) describes them.
