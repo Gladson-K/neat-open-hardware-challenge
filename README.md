@@ -162,7 +162,7 @@ An entry that stays within 10 µW and passes the checks is listed on the [leader
     ```
     Send the address and the commit hash to info@neat-symposium.org. We check the files of your repository and add
     your submission to the queue on the [leaderboard page](LEADERBOARD.md). If something is missing, we tell you as
-    soon as possible. Submissions are evaluated one after the other, in the order in which they arrive
+    soon as possible. We start the evaluations in the order in which the submissions arrive
     ([what happens then](FAQ.md#the-evaluation)).
 
 ## What is in this repository

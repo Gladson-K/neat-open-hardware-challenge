@@ -102,9 +102,9 @@ The details:
 
 ## 3. Records and prizes
 
-The [leaderboard page](LEADERBOARD.md) has two tables. The first lists the records in the order in which they were
-set; its last row is the current record. The second lists every other eligible entry, ordered by score. Different
-approaches have merit beyond the score, and all of them are published in the same way.
+The [leaderboard page](LEADERBOARD.md) has two tables. The first lists the records, newest first; its first row is the
+current record. The second lists every other eligible entry, ordered by score. Different approaches have merit beyond
+the score, and all of them are published in the same way.
 
 **How a record is set.** The record is a pair: the score and the average power of the entry that holds it. We take
 the submissions in the order in which their e-mails arrive. An eligible entry becomes the new record in one of two
@@ -360,8 +360,8 @@ A simulation that does not end is stopped, and the entry is then not eligible. T
 seconds per bin for the simulation of the Verilog and of the synthesis view, 1 hour plus 60 seconds per bin for the
 routed circuit, and 12 hours for a compilation. The baseline stays far below these limits.
 
-Submissions are evaluated one after the other, in the order in which they arrive. We aim to finish each within two
-weeks of its e-mail ([FAQ.md](FAQ.md#the-evaluation)).
+We start the evaluations in the order in which the submissions arrive, sometimes more than one at a time. We aim to
+finish each within two weeks of its e-mail ([FAQ.md](FAQ.md#the-evaluation)).
 
 ## 9. Openness and conduct
 

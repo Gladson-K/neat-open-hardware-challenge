@@ -213,12 +213,12 @@ def main():
         lines += [notice.read_text().strip(), ""]
     lines += [next_record(records[-1]) if records else "There is no record yet.", "",
               "## Records", "",
-              "The records, in the order in which they were set. The last row is the current record. A record is an "
+              "The records, newest first. The first row is the current record. A record is an "
               f"eligible entry that scores at least {MARGIN} above the record before it, or that matches its score "
               f"with at most {100 * POWER_RATIO:.0f} % of its power ([RULES.md](RULES.md), section 3). A provisional "
               "record can still be replaced by a submission that arrived before it and waits for its evaluation or "
               "for our review.", ""]
-    lines += table(HEADER + ["improvement"], [row(e, [e["improvement"]]) for e in records], "*no record yet*")
+    lines += table(HEADER + ["improvement"], [row(e, [e["improvement"]]) for e in reversed(records)], "*no record yet*")
     lines += ["", "## Other eligible entries", "",
               "Every other eligible entry, ordered by score. Different approaches have merit beyond the score. All "
               "of them are published, and all teams are invited to the summary paper.", ""]
@@ -227,9 +227,9 @@ def main():
         lines += ["", f"{DAGGER} entry of the organisers: listed, sets no record and wins no prize."]
     lines += ["", "## The queue", "",
               "The submissions that wait for their evaluation, are in evaluation, or are evaluated and in our "
-              "review, in the order in which they arrived. We evaluate them in this order. The name of a design "
-              "links to the team's repository at the submitted commit. After the review, an eligible entry moves to "
-              "the tables above. A team has one submission waiting at a time: a newer one replaces it.", ""]
+              "review, in the order in which they arrived. We start their evaluations in this order. The name of a "
+              "design links to the team's repository at the submitted commit. After the review, an eligible entry "
+              "moves to the tables above. A team has one submission waiting at a time: a newer one replaces it.", ""]
     lines += queue(received)
     lines += ["", "## Earlier submissions", "", "Every other submission we received, newest first.", ""]
     lines += earlier(received)
