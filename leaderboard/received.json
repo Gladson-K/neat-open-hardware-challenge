@@ -57,7 +57,7 @@
   "id": "masiha_2",
   "team": "MASIHA",
   "received": "2026-12-05T22:53:00Z",
-  "status": "in evaluation",
+  "status": "in review",
   "design": "hybrid: 4-bit filter-bank network + two sparse spiking networks, one read-out",
   "repository": "https://github.com/aminyld/MASIHA_v2",
   "commit": "2c44744915b677c7564fb0bbcecf0516ba866663"
