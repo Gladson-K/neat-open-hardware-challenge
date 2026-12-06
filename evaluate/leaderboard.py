@@ -220,8 +220,9 @@ def main():
               "for our review.", ""]
     lines += table(HEADER + ["improvement"], [row(e, [e["improvement"]]) for e in reversed(records)], "*no record yet*")
     lines += ["", "## Other eligible entries", "",
-              "Every other eligible entry, ordered by score. Different approaches have merit beyond the score. All "
-              "of them are published, and all teams are invited to the summary paper.", ""]
+              "Every other eligible entry, ordered by score. An entry that sets no record can still bring a useful "
+              "idea, such as a new kind of network or a circuit that needs much less power. All of them are "
+              "published, and all teams are invited to the summary paper.", ""]
     lines += table(HEADER, [row(e, []) for e in others], "*no entries yet*")
     lines += ["", "## The queue", "",
               "The submissions that wait for their evaluation, are in evaluation, or are evaluated and in our "

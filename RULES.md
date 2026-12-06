@@ -12,12 +12,13 @@ We evaluate every submission with the scripts of this repository. They are the s
    the finger every 4 ms. Its ports are fixed ([INTERFACE.md](INTERFACE.md)).
 2. **What you send us.** The link to a public git repository with your circuit, the code that trains it and a short
    description ([submission_template/](submission_template/)).
-3. **What we do with it.** We train your network again on our computer, without the test data. We simulate the
-   test data of the three sessions: that gives the accuracy. We place and route your circuit with a fixed open flow and
-   simulate the routed circuit: that gives the power.
+3. **What we do with it.** We train your network again on our computer, without the test data. The data come from three
+   recording sessions of one monkey, which span seven months. We simulate the test data of each session: that gives the
+   accuracy. We place and route your circuit with a fixed open flow and simulate the routed circuit: that gives the
+   power.
 4. **When an entry is eligible.** At most 10 µW on average. Every result in time, before the next 4 ms begin. One
-   circuit for the three sessions: only parameters that are loaded at the start may differ. A layout that the flow
-   accepts. Section 2 has the complete list.
+   circuit for the three sessions: at the start of a session it may load numbers for that session, such as weights and
+   thresholds, but nothing else in it may differ. A layout that the flow accepts. Section 2 has the complete list.
 5. **The score** is the accuracy R², averaged over the three sessions. Power is not part of the score.
 6. **A record** is an eligible entry that scores at least 0.01 above the current record, or that matches the record's
    score with at most 90 % of its power. An example with invented numbers: the record is 0.726 at 7.0 µW. An entry
@@ -103,8 +104,9 @@ The details:
 ## 3. Records and prizes
 
 The [leaderboard page](LEADERBOARD.md) has two tables. The first lists the records, newest first; its first row is the
-current record. The second lists every other eligible entry, ordered by score. Different approaches have merit beyond
-the score, and all of them are published in the same way.
+current record. The second lists every other eligible entry, ordered by score. An entry that sets no record can still
+bring a useful idea, such as a new kind of network or a circuit that needs much less power, so we publish all of them in
+the same way.
 
 **How a record is set.** The record is a pair: the score and the average power of the entry that holds it. We take
 the submissions in the order in which their e-mails arrive. An eligible entry becomes the new record in one of two

@@ -15,7 +15,7 @@ The records, newest first. The first row is the current record. A record is an e
 
 ## Other eligible entries
 
-Every other eligible entry, ordered by score. Different approaches have merit beyond the score. All of them are published, and all teams are invited to the summary paper.
+Every other eligible entry, ordered by score. An entry that sets no record can still bring a useful idea, such as a new kind of network or a circuit that needs much less power. All of them are published, and all teams are invited to the summary paper.
 
 | evaluated | team | design | score R² | power µW | cells | area mm² (utilisation) | clock |
 |---|---|---|---|---|---|---|---|
