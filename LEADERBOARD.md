@@ -8,24 +8,24 @@ Prizes are being awarded for new records.
 
 The records, newest first. The first row is the current record. A record is an eligible entry that scores at least 0.01 above the record before it, or that matches its score with at most 90 % of its power ([RULES.md](RULES.md), section 3). A provisional record can still be replaced by a submission that arrived before it and waits for its evaluation or for our review.
 
-| evaluated | team | design | score R² | power µW | cells | area mm² (utilisation) | clock | improvement |
+| received (UTC) | team | design | score R² | power µW | cells | area mm² (utilisation) | clock | improvement |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-06 | smallwave | [SNN-FB: 3x80 recurrent SNN + filter-bank PoT net, joint integer read-out](submissions/smallwave_2/EVALUATION.md) | 0.7614 | 8.69 | 280 978 | 8.30 (20 %) | 5 MHz | +0.017 R² |
-| 2026-12-03 | J.d'Arc | [GamAM-MLP (Delta-Event PoT3)](submissions/jdarc_1/EVALUATION.md) | 0.7447 | 6.37 | 180 754 | 5.96 (20 %) | 5 MHz | +0.019 R² |
-| 2026-11-30 | baseline | [recurrent SNN 96-256-2, hardwired hidden layers, read-out in flip-flops](submissions/baseline/EVALUATION.md) | 0.7259 | 5.99 | 260 250 | 7.13 (20 %) | 5 MHz | first record |
+| 2026-12-04 12:26:10 | smallwave | [SNN-FB: 3x80 recurrent SNN + filter-bank PoT net, joint integer read-out](submissions/smallwave_2/EVALUATION.md) | 0.7614 | 8.69 | 280 978 | 8.30 (20 %) | 5 MHz | +0.017 R² |
+| 2026-12-03 13:34:19 | J.d'Arc | [GamAM-MLP (Delta-Event PoT3)](submissions/jdarc_1/EVALUATION.md) | 0.7447 | 6.37 | 180 754 | 5.96 (20 %) | 5 MHz | +0.019 R² |
+| 2026-11-27 | baseline | [recurrent SNN 96-256-2, hardwired hidden layers, read-out in flip-flops](submissions/baseline/EVALUATION.md) | 0.7259 | 5.99 | 260 250 | 7.13 (20 %) | 5 MHz | first record |
 
 ## Other eligible entries
 
 Every other eligible entry, ordered by score. An entry that sets no record can still bring a useful idea, such as a new kind of network or a circuit that needs much less power. All of them are published, and all teams are invited to the summary paper.
 
-| evaluated | team | design | score R² | power µW | cells | area mm² (utilisation) | clock |
+| received (UTC) | team | design | score R² | power µW | cells | area mm² (utilisation) | clock |
 |---|---|---|---|---|---|---|---|
-| 2026-12-06 | MASIHA | [hybrid: 4-bit filter-bank network + two sparse spiking networks, one read-out](submissions/masiha_2/EVALUATION.md) | 0.7628 | 8.63 | 265 819 | 8.71 (20 %) | 5 MHz |
-| 2026-12-05 | MASIHA | [sparse recurrent SNN 96-288-2, coarse weights, one clock gate per neuron](submissions/masiha_1/EVALUATION.md) | 0.7383 | 3.61 | 162 388 | 5.81 (20 %) | 5 MHz |
-| 2026-12-06 | KS^2 | [recurrent SNN 96-256-2, spike-rate-penalised training, shared ROM row decoders](submissions/ks2_1/EVALUATION.md) | 0.7372 | 4.74 | 232 978 | 6.20 (20 %) | 5 MHz |
-| 2026-12-04 | smallwave | [SNN-3x80: recurrent SNN 96-240-2, three networks of 80, weights x8](submissions/smallwave_1/EVALUATION.md) | 0.7309 | 4.46 | 181 432 | 5.28 (20 %) | 5 MHz |
-| 2026-12-06 | Akshobhya | [Recurrent SNN 96-256-2: ABC-searched neuron netlists, 7x32 one-hot row select](submissions/akshobhya_1/EVALUATION.md) | 0.7259 | 4.94 | 250 867 | 6.22 (22 %) | 5 MHz |
-| 2026-11-30 | alternative baseline (organisers) | [recurrent SNN 96-96-2, input weights of 80 neurons in SRAM22, latch read-out](submissions/alternative_baseline/EVALUATION.md) | 0.6489 | 7.59 | 61 831 | 2.98 (20 %) | 5 MHz |
+| 2026-12-05 22:53:00 | MASIHA | [hybrid: 4-bit filter-bank network + two sparse spiking networks, one read-out](submissions/masiha_2/EVALUATION.md) | 0.7628 | 8.63 | 265 819 | 8.71 (20 %) | 5 MHz |
+| 2026-12-04 08:40:45 | MASIHA | [sparse recurrent SNN 96-288-2, coarse weights, one clock gate per neuron](submissions/masiha_1/EVALUATION.md) | 0.7383 | 3.61 | 162 388 | 5.81 (20 %) | 5 MHz |
+| 2026-12-04 15:44:29 | KS^2 | [recurrent SNN 96-256-2, spike-rate-penalised training, shared ROM row decoders](submissions/ks2_1/EVALUATION.md) | 0.7372 | 4.74 | 232 978 | 6.20 (20 %) | 5 MHz |
+| 2026-12-04 06:59:15 | smallwave | [SNN-3x80: recurrent SNN 96-240-2, three networks of 80, weights x8](submissions/smallwave_1/EVALUATION.md) | 0.7309 | 4.46 | 181 432 | 5.28 (20 %) | 5 MHz |
+| 2026-12-05 04:57:07 | Akshobhya | [Recurrent SNN 96-256-2: ABC-searched neuron netlists, 7x32 one-hot row select](submissions/akshobhya_1/EVALUATION.md) | 0.7259 | 4.94 | 250 867 | 6.22 (22 %) | 5 MHz |
+| 2026-11-27 | alternative baseline (organisers) | [recurrent SNN 96-96-2, input weights of 80 neurons in SRAM22, latch read-out](submissions/alternative_baseline/EVALUATION.md) | 0.6489 | 7.59 | 61 831 | 2.98 (20 %) | 5 MHz |
 
 ## The queue
 
@@ -35,12 +35,13 @@ The submissions that wait for their evaluation, are in evaluation, or are evalua
 |---|---|---|---|
 | 2026-12-06 04:07:19 | Akshobhya | [SNN-FB, lower power: 3x80 recurrent SNN + filter-bank PoT net, rebuilt netlists](https://github.com/noahwithoutark22/neat-snnfb-lowpower-akshobhya/tree/64db8d9fa324dc082506ce8ba53dcbb13a9bb921) | in evaluation |
 
-## Earlier submissions
+## All submissions
 
-Every other submission we received, newest first.
+Every submission we received, newest first.
 
 | received (UTC) | team | design | status |
 |---|---|---|---|
+| 2026-12-06 04:07:19 | Akshobhya | [SNN-FB, lower power: 3x80 recurrent SNN + filter-bank PoT net, rebuilt netlists](https://github.com/noahwithoutark22/neat-snnfb-lowpower-akshobhya/tree/64db8d9fa324dc082506ce8ba53dcbb13a9bb921) | in evaluation |
 | 2026-12-05 22:53:00 | MASIHA | [hybrid: 4-bit filter-bank network + two sparse spiking networks, one read-out](https://github.com/aminyld/MASIHA_v2/tree/2c44744915b677c7564fb0bbcecf0516ba866663) | [evaluated](submissions/masiha_2/EVALUATION.md) |
 | 2026-12-05 04:57:07 | Akshobhya | [Recurrent SNN 96-256-2: ABC-searched neuron netlists, 7x32 one-hot row select](https://github.com/noahwithoutark22/neat-submission-akshobhya/tree/73fc299e365611bd81da5f418443667d7b5d80c3) | [evaluated](submissions/akshobhya_1/EVALUATION.md) |
 | 2026-12-04 15:44:29 | KS^2 | [recurrent SNN 96-256-2, spike-rate-penalised training, shared ROM row decoders](https://github.com/Krithik4/neat-ks2-decoder/tree/c73c9ae706eca5c37befe565fbc017bfe85a3405) | [evaluated](submissions/ks2_1/EVALUATION.md) |
@@ -51,6 +52,7 @@ Every other submission we received, newest first.
 
 ## How to read the columns
 
+- **received (UTC)**: when the submission arrived. We judge records in this order.
 - **score R²**: the mean R² over the test blocks of the three sessions.
 - **power µW**: the average power over the first 5000 test bins, the mean of the three sessions.
 - **cells**: the standard cells of the layout, tap and fill cells not counted.

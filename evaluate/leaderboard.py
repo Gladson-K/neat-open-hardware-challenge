@@ -13,7 +13,7 @@ by evaluate/received.py.
 The page holds, from top to bottom: the title; the content of leaderboard/notice.md, when it exists (a line or two
 that the organisers write by hand); the current record and what the next record needs; the records; the other
 eligible entries; the queue (the submissions that wait, are in evaluation or in review, oldest first, each with its
-design linked to the submitted commit); the earlier submissions, newest first; a note on the columns. An entry whose
+design linked to the submitted commit); all submissions, newest first; a note on the columns. An entry whose
 submission is still in review is not listed in the tables. The baseline (the entry marked "baseline") is the first
 record. The other entries are taken in the order received (first in, first out; the evaluation date when there is
 none):
@@ -41,7 +41,7 @@ from received import PENDING, load
 MARGIN = 0.01          # accuracy record: score >= record score + MARGIN
 POWER_RATIO = 0.9      # power record: score >= record score and power <= POWER_RATIO x record power
 POWER_CAP_UW = 10.0
-HEADER = ["evaluated", "team", "design", "score R²", "power µW", "cells", "area mm² (utilisation)", "clock"]
+HEADER = ["received (UTC)", "team", "design", "score R²", "power µW", "cells", "area mm² (utilisation)", "clock"]
 MARK = "(organisers)"  # after the team name of an entry of the organisers (RULES.md, section 4)
 
 
@@ -140,13 +140,19 @@ def area(entry):
     return f"{die / 1e6:.2f}" + (f" ({util:g} %)" if util is not None else "")
 
 
+def arrival(received):
+    """The arrival time as the page shows it: 2026-12-04 12:26:10 (UTC), or the date of a baseline."""
+    return received.replace("T", " ").rstrip("Z")
+
+
 def row(entry, extra):
     """One table row; the design links to the note EVALUATION.md in the entry's folder in submissions/."""
     team = text(entry["team"]) + (f" {MARK}" if organisers_only(entry) else "")
     design = f"[{text(entry.get('design', ''))}]({entry['folder']}/EVALUATION.md)"
     cells = entry.get("cells")
     cells = "-" if cells is None else f"{cells:,}".replace(",", " ")                 # 61 876
-    return "| " + " | ".join([entry["evaluated"], team, design, number(entry["score_r2_mean"], 4),
+    return "| " + " | ".join([arrival(entry.get("received", entry["evaluated"])), team, design,
+                              number(entry["score_r2_mean"], 4),
                               number(entry["p_avg_uW_mean"], 2), cells, area(entry), clock(entry["clock_period_ns"])]
                              + extra) + " |"
 
@@ -165,7 +171,7 @@ def design_link(item):
 
 def submission_rows(items):
     """Rows of received submissions; an evaluated one links to its note EVALUATION.md."""
-    return [f"| {item['received'].replace('T', ' ').rstrip('Z')} | {text(item['team'])}"
+    return [f"| {arrival(item['received'])} | {text(item['team'])}"
             + (f" {MARK}" if item.get("organisers") else "") + f" | {design_link(item)} | "
             + (f"[evaluated](submissions/{item['id']}/EVALUATION.md)" if item["status"] == "evaluated"
                else item["status"]) + " |" for item in items]
@@ -179,10 +185,9 @@ def queue(received):
     return ["| received (UTC) | team | design | status |", "|---|---|---|---|"] + submission_rows(items)
 
 
-def earlier(received):
-    """Every other received submission, newest first."""
-    items = sorted((item for item in received if item["status"] not in PENDING),
-                   key=lambda i: (i["received"], i["id"]), reverse=True)
+def all_submissions(received):
+    """Every received submission, newest first, whatever its status."""
+    items = sorted(received, key=lambda i: (i["received"], i["id"]), reverse=True)
     if not items:
         return ["None yet."]
     return ["| received (UTC) | team | design | status |", "|---|---|---|---|"] + submission_rows(items)
@@ -230,9 +235,10 @@ def main():
               "design links to the team's repository at the submitted commit. After the review, an eligible entry "
               "moves to the tables above. A team has one submission waiting at a time: a newer one replaces it.", ""]
     lines += queue(received)
-    lines += ["", "## Earlier submissions", "", "Every other submission we received, newest first.", ""]
-    lines += earlier(received)
+    lines += ["", "## All submissions", "", "Every submission we received, newest first.", ""]
+    lines += all_submissions(received)
     lines += ["", "## How to read the columns", "",
+              "- **received (UTC)**: when the submission arrived. We judge records in this order.",
               "- **score R²**: the mean R² over the test blocks of the three sessions.",
               "- **power µW**: the average power over the first 5000 test bins, the mean of the three sessions.",
               "- **cells**: the standard cells of the layout, tap and fill cells not counted.",
