@@ -61,5 +61,14 @@
   "design": "hybrid: 4-bit filter-bank network + two sparse spiking networks, one read-out",
   "repository": "https://github.com/aminyld/MASIHA_v2",
   "commit": "2c44744915b677c7564fb0bbcecf0516ba866663"
+ },
+ {
+  "id": "akshobhya_2",
+  "team": "Akshobhya",
+  "received": "2026-12-06T04:07:19Z",
+  "status": "waiting",
+  "design": "SNN-FB, lower power: 3x80 recurrent SNN + filter-bank PoT net, rebuilt netlists",
+  "repository": "https://github.com/noahwithoutark22/neat-snnfb-lowpower-akshobhya",
+  "commit": "64db8d9fa324dc082506ce8ba53dcbb13a9bb921"
  }
 ]
