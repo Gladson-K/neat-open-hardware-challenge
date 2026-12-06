@@ -33,7 +33,7 @@ The submissions that wait for their evaluation, are in evaluation, or are evalua
 | 2026-12-04 15:44:29 | KS^2 | [recurrent SNN 96-256-2, spike-rate-penalised training, shared ROM row decoders](https://github.com/Krithik4/neat-ks2-decoder/tree/c73c9ae706eca5c37befe565fbc017bfe85a3405) | in review |
 | 2026-12-05 04:57:07 | Akshobhya | [Recurrent SNN 96-256-2: ABC-searched neuron netlists, 7x32 one-hot row select](https://github.com/noahwithoutark22/neat-submission-akshobhya/tree/73fc299e365611bd81da5f418443667d7b5d80c3) | in review |
 | 2026-12-05 22:53:00 | MASIHA | [hybrid: 4-bit filter-bank network + two sparse spiking networks, one read-out](https://github.com/aminyld/MASIHA_v2/tree/2c44744915b677c7564fb0bbcecf0516ba866663) | in evaluation |
-| 2026-12-06 04:07:19 | Akshobhya | [SNN-FB, lower power: 3x80 recurrent SNN + filter-bank PoT net, rebuilt netlists](https://github.com/noahwithoutark22/neat-snnfb-lowpower-akshobhya/tree/64db8d9fa324dc082506ce8ba53dcbb13a9bb921) | waiting |
+| 2026-12-06 04:07:19 | Akshobhya | [SNN-FB, lower power: 3x80 recurrent SNN + filter-bank PoT net, rebuilt netlists](https://github.com/noahwithoutark22/neat-snnfb-lowpower-akshobhya/tree/64db8d9fa324dc082506ce8ba53dcbb13a9bb921) | in evaluation |
 
 ## Earlier submissions
 
