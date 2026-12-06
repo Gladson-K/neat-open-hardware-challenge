@@ -1,0 +1,171 @@
+{
+ "team": "MASIHA",
+ "design": "hybrid: 4-bit filter-bank network + two sparse spiking networks, one read-out",
+ "clock_period_ns": 200,
+ "score_r2_mean": 0.7627726913369086,
+ "p_avg_uW_mean": 8.627338000371166,
+ "power_cap_uW": 10.0,
+ "eligible": true,
+ "problems": [],
+ "harden": {
+  "cells": 265819,
+  "cell_area_um2": 2456810,
+  "die_area_um2": 8714360,
+  "utilisation_pct": 20,
+  "hold_margin_ns": 0.3,
+  "setup_ws_ns": 116.33021301804547,
+  "hold_ws_ns": 0.3756386313114035,
+  "setup_ws_all_corners_ns": 97.81239917092984,
+  "setup_worst_corner": "max_ss_100C_1v60",
+  "hold_ws_all_corners_ns": 0.09761303153177808,
+  "hold_worst_corner": "max_ff_n40C_1v95",
+  "pass": true,
+  "reasons": [],
+  "attempts": [
+   {
+    "run": "u20",
+    "utilisation_pct": 20,
+    "hold_margin_ns": 0.3,
+    "clock_gates_fixed_before_cts": false,
+    "status": "accepted",
+    "minutes": 113,
+    "reason": ""
+   }
+  ]
+ },
+ "slew_violations": {
+  "corners": {
+   "max_ff_n40C_1v95": {
+    "pins": 488,
+    "clock_pins": 1,
+    "macro_pins": 0
+   },
+   "max_ss_100C_1v60": {
+    "pins": 54431,
+    "clock_pins": 1,
+    "macro_pins": 0
+   },
+   "max_tt_025C_1v80": {
+    "pins": 3056,
+    "clock_pins": 1,
+    "macro_pins": 0
+   },
+   "min_ff_n40C_1v95": {
+    "pins": 88,
+    "clock_pins": 1,
+    "macro_pins": 0
+   },
+   "min_ss_100C_1v60": {
+    "pins": 34275,
+    "clock_pins": 1,
+    "macro_pins": 0
+   },
+   "min_tt_025C_1v80": {
+    "pins": 1052,
+    "clock_pins": 1,
+    "macro_pins": 0
+   },
+   "nom_ff_n40C_1v95": {
+    "pins": 221,
+    "clock_pins": 1,
+    "macro_pins": 0
+   },
+   "nom_ss_100C_1v60": {
+    "pins": 45452,
+    "clock_pins": 1,
+    "macro_pins": 0
+   },
+   "nom_tt_025C_1v80": {
+    "pins": 1807,
+    "clock_pins": 1,
+    "macro_pins": 0
+   }
+  },
+  "clock_pins": 1,
+  "macro_pins": 0,
+  "worst": [
+   {
+    "pin": "clk",
+    "cell": "port",
+    "corner": "max_ss_100C_1v60",
+    "slew_ns": 2.014688,
+    "limit_ns": 0.75,
+    "slack_ns": -1.264688,
+    "clock": true,
+    "macro": false
+   }
+  ]
+ },
+ "lint_flags": [],
+ "regeneration": {
+  "indy_20160622_01": "identical",
+  "indy_20160630_01": "identical",
+  "indy_20170131_02": "identical"
+ },
+ "sessions": {
+  "indy_20160622_01": {
+   "r2": 0.8172504593449341,
+   "r2_x": 0.8237300182942515,
+   "r2_y": 0.8107709003956168,
+   "test_bins": 132745,
+   "test_block_bins": 132745,
+   "real_time_met": true,
+   "synth_view_equals_rtl": true,
+   "empty_stream_r2": -0.0023293888998530132,
+   "zero_image_r2": -0.0020053711359188098,
+   "block_cycles_per_bin": 86.12042638140797,
+   "block_active_ns_mean": 17224,
+   "p_avg_uW": 9.742822640761585,
+   "p_leak_uW": 0.9844717000000001,
+   "e_bin_nJ": 38.971290563046345,
+   "cycles_per_bin": 90.0886,
+   "active_ns_mean": 18018,
+   "latency_ns_max": 21400.0,
+   "gls_real_time_met": true,
+   "gls_equals_rtl": true
+  },
+  "indy_20160630_01": {
+   "r2": 0.6867692821408212,
+   "r2_x": 0.6013019987270412,
+   "r2_y": 0.7722365655546013,
+   "test_bins": 107444,
+   "test_block_bins": 107444,
+   "real_time_met": true,
+   "synth_view_equals_rtl": true,
+   "empty_stream_r2": -0.0003451523155227343,
+   "zero_image_r2": -0.00020580268027681203,
+   "block_cycles_per_bin": 70.36096943524069,
+   "block_active_ns_mean": 14072,
+   "p_avg_uW": 7.99627938298674,
+   "p_leak_uW": 0.9840363,
+   "e_bin_nJ": 31.98511753194696,
+   "cycles_per_bin": 72.6628,
+   "active_ns_mean": 14533,
+   "latency_ns_max": 23200.0,
+   "gls_real_time_met": true,
+   "gls_equals_rtl": true
+  },
+  "indy_20170131_02": {
+   "r2": 0.7842983325249705,
+   "r2_x": 0.7874779940914888,
+   "r2_y": 0.7811186709584522,
+   "test_bins": 52116,
+   "test_block_bins": 52116,
+   "real_time_met": true,
+   "synth_view_equals_rtl": true,
+   "empty_stream_r2": -0.0008633426737050254,
+   "zero_image_r2": -0.00025826362244141254,
+   "block_cycles_per_bin": 70.77346688157188,
+   "block_active_ns_mean": 14155,
+   "p_avg_uW": 8.142911977365172,
+   "p_leak_uW": 0.9853337999999999,
+   "e_bin_nJ": 32.57164790946069,
+   "cycles_per_bin": 72.3568,
+   "active_ns_mean": 14471,
+   "latency_ns_max": 20800.0,
+   "gls_real_time_met": true,
+   "gls_equals_rtl": true
+  }
+ },
+ "large_or_binary_files": []
+}
