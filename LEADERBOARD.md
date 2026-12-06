@@ -2,7 +2,7 @@
 
 Prizes are being awarded for new records.
 
-**Current record: 0.7447 at 6.37 µW (J.d'Arc).** The next record needs a score of 0.755 or more, or at least the record's score at 5.73 µW or less. The comparison uses the unrounded numbers.
+**Current record: 0.7614 at 8.69 µW (smallwave).** The next record needs a score of 0.772 or more, or at least the record's score at 7.81 µW or less. The comparison uses the unrounded numbers.
 
 ## Records
 
@@ -10,6 +10,7 @@ The records, newest first. The first row is the current record. A record is an e
 
 | evaluated | team | design | score R² | power µW | cells | area mm² (utilisation) | clock | improvement |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-06 | smallwave | [SNN-FB: 3x80 recurrent SNN + filter-bank PoT net, joint integer read-out](submissions/smallwave_2/EVALUATION.md) | 0.7614 | 8.69 | 280 978 | 8.30 (20 %) | 5 MHz | +0.017 R² |
 | 2026-12-03 | J.d'Arc | [GamAM-MLP (Delta-Event PoT3)](submissions/jdarc_1/EVALUATION.md) | 0.7447 | 6.37 | 180 754 | 5.96 (20 %) | 5 MHz | +0.019 R² |
 | 2026-11-30 | baseline | [recurrent SNN 96-256-2, hardwired hidden layers, read-out in flip-flops](submissions/baseline/EVALUATION.md) | 0.7259 | 5.99 | 260 250 | 7.13 (20 %) | 5 MHz | first record |
 
@@ -20,6 +21,7 @@ Every other eligible entry, ordered by score. An entry that sets no record can s
 | evaluated | team | design | score R² | power µW | cells | area mm² (utilisation) | clock |
 |---|---|---|---|---|---|---|---|
 | 2026-12-05 | MASIHA | [sparse recurrent SNN 96-288-2, coarse weights, one clock gate per neuron](submissions/masiha_1/EVALUATION.md) | 0.7383 | 3.61 | 162 388 | 5.81 (20 %) | 5 MHz |
+| 2026-12-04 | smallwave | [SNN-3x80: recurrent SNN 96-240-2, three networks of 80, weights x8](submissions/smallwave_1/EVALUATION.md) | 0.7309 | 4.46 | 181 432 | 5.28 (20 %) | 5 MHz |
 | 2026-11-30 | alternative baseline (organisers) | [recurrent SNN 96-96-2, input weights of 80 neurons in SRAM22, latch read-out](submissions/alternative_baseline/EVALUATION.md) | 0.6489 | 7.59 | 61 831 | 2.98 (20 %) | 5 MHz |
 
 ## The queue
@@ -28,8 +30,6 @@ The submissions that wait for their evaluation, are in evaluation, or are evalua
 
 | received (UTC) | team | design | status |
 |---|---|---|---|
-| 2026-12-04 06:59:15 | smallwave | [SNN-3x80: recurrent SNN 96-240-2, three networks of 80, weights x8](https://github.com/joeldanphilip/neat-submission/tree/a119420929f1b074275f77764edafeeb4002406c) | in review |
-| 2026-12-04 12:26:10 | smallwave | [SNN-FB: 3x80 recurrent SNN + filter-bank PoT net, joint integer read-out](https://github.com/joeldanphilip/neat-submission/tree/346d5d8cbf0ebd22da6f0d815fb40355822236c1) | in review |
 | 2026-12-04 15:44:29 | KS^2 | [recurrent SNN 96-256-2, spike-rate-penalised training, shared ROM row decoders](https://github.com/Krithik4/neat-ks2-decoder/tree/c73c9ae706eca5c37befe565fbc017bfe85a3405) | in review |
 | 2026-12-05 04:57:07 | Akshobhya | [Recurrent SNN 96-256-2: ABC-searched neuron netlists, 7x32 one-hot row select](https://github.com/noahwithoutark22/neat-submission-akshobhya/tree/73fc299e365611bd81da5f418443667d7b5d80c3) | in review |
 | 2026-12-05 22:53:00 | MASIHA | [hybrid: 4-bit filter-bank network + two sparse spiking networks, one read-out](https://github.com/aminyld/MASIHA_v2/tree/2c44744915b677c7564fb0bbcecf0516ba866663) | in review |
@@ -41,7 +41,9 @@ Every other submission we received, newest first.
 
 | received (UTC) | team | design | status |
 |---|---|---|---|
+| 2026-12-04 12:26:10 | smallwave | [SNN-FB: 3x80 recurrent SNN + filter-bank PoT net, joint integer read-out](https://github.com/joeldanphilip/neat-submission/tree/346d5d8cbf0ebd22da6f0d815fb40355822236c1) | [evaluated](submissions/smallwave_2/EVALUATION.md) |
 | 2026-12-04 08:40:45 | MASIHA | [sparse recurrent SNN 96-288-2, coarse weights, one clock gate per neuron](https://github.com/aminyld/MASIHA/tree/c5b35c09d9e928a38f1308e232e0fb653360b680) | [evaluated](submissions/masiha_1/EVALUATION.md) |
+| 2026-12-04 06:59:15 | smallwave | [SNN-3x80: recurrent SNN 96-240-2, three networks of 80, weights x8](https://github.com/joeldanphilip/neat-submission/tree/a119420929f1b074275f77764edafeeb4002406c) | [evaluated](submissions/smallwave_1/EVALUATION.md) |
 | 2026-12-03 13:34:19 | J.d'Arc | [GamAM-MLP (Delta-Event PoT3)](https://github.com/bochencs/neat-gamam-pot3/tree/6d2ed863b21c007bbc6e80ac60e2376f36558513) | [evaluated](submissions/jdarc_1/EVALUATION.md) |
 
 ## How to read the columns

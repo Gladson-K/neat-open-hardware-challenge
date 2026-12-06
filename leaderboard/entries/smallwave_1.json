@@ -1,0 +1,47 @@
+{
+ "id": "smallwave_1",
+ "team": "smallwave",
+ "members": [],
+ "repository": "https://github.com/joeldanphilip/neat-submission",
+ "commit": "a119420929f1b074275f77764edafeeb4002406c",
+ "folder": "submissions/smallwave_1",
+ "organisers": false,
+ "baseline": false,
+ "received": "2026-12-04T06:59:15Z",
+ "evaluated": "2026-12-04",
+ "design": "SNN-3x80: recurrent SNN 96-240-2, three networks of 80, weights x8",
+ "clock_period_ns": 200,
+ "score_r2_mean": 0.7308512478780128,
+ "p_avg_uW_mean": 4.457492279777067,
+ "cells": 181432,
+ "cell_area_um2": 1405320,
+ "die_area_um2": 5281970,
+ "utilisation_pct": 20,
+ "eligible": true,
+ "problems": [],
+ "regeneration": {
+  "indy_20160622_01": "identical",
+  "indy_20160630_01": "identical",
+  "indy_20170131_02": "identical"
+ },
+ "regenerated_copy_evaluated": false,
+ "no_record": null,
+ "sessions": {
+  "indy_20160622_01": {
+   "r2": 0.7688456236368191,
+   "p_avg_uW": 5.310655068041706,
+   "e_bin_nJ": 21.242620272166825
+  },
+  "indy_20160630_01": {
+   "r2": 0.6582253379321291,
+   "p_avg_uW": 3.9773291593631463,
+   "e_bin_nJ": 15.909316637452584
+  },
+  "indy_20170131_02": {
+   "r2": 0.7654827820650905,
+   "p_avg_uW": 4.084492611926349,
+   "e_bin_nJ": 16.3379704477054
+  }
+ },
+ "challenge_commit": "v1.0-3-g88f3e20"
+}
