@@ -75,7 +75,7 @@
   "id": "masiha_3",
   "team": "MASIHA",
   "received": "2026-12-07T00:34:00Z",
-  "status": "waiting",
+  "status": "in evaluation",
   "design": "hybrid: filter-bank network with a dead-band on a lean circuit + 2 sparse SNNs",
   "repository": "https://github.com/aminyld/MASIHA",
   "commit": "0829bdd2f2ba544d4d19cb6a7d2c856648a9ce3d"
