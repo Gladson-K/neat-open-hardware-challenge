@@ -66,7 +66,7 @@
   "id": "akshobhya_2",
   "team": "Akshobhya",
   "received": "2026-12-06T04:07:19Z",
-  "status": "in evaluation",
+  "status": "in review",
   "design": "SNN-FB, lower power: 3x80 recurrent SNN + filter-bank PoT net, rebuilt netlists",
   "repository": "https://github.com/noahwithoutark22/neat-snnfb-lowpower-akshobhya",
   "commit": "64db8d9fa324dc082506ce8ba53dcbb13a9bb921"
