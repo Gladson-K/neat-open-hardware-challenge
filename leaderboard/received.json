@@ -70,5 +70,14 @@
   "design": "SNN-FB, lower power: 3x80 recurrent SNN + filter-bank PoT net, rebuilt netlists",
   "repository": "https://github.com/noahwithoutark22/neat-snnfb-lowpower-akshobhya",
   "commit": "64db8d9fa324dc082506ce8ba53dcbb13a9bb921"
+ },
+ {
+  "id": "masiha_3",
+  "team": "MASIHA",
+  "received": "2026-12-07T00:34:00Z",
+  "status": "waiting",
+  "design": "hybrid: filter-bank network with a dead-band on a lean circuit + 2 sparse SNNs",
+  "repository": "https://github.com/aminyld/MASIHA",
+  "commit": "0829bdd2f2ba544d4d19cb6a7d2c856648a9ce3d"
  }
 ]
