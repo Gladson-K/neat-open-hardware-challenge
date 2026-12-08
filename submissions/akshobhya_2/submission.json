@@ -1,0 +1,59 @@
+{
+ "team": "Akshobhya",
+ "members": [
+  "Yash Dubey"
+ ],
+ "design": "SNN-FB, lower power: 3x80 recurrent SNN + filter-bank PoT net, rebuilt netlists",
+ "category": "one netlist: hardwired weights + flip-flops",
+ "rtl": [
+  "rtl/neat_decoder.v",
+  "rtl/neat_neuron.v",
+  "rtl/neat_clkgate.v",
+  "rtl/hyb_fb.v"
+ ],
+ "clock_period_ns": 200,
+ "utilisation_pct": 22,
+ "sessions": {
+  "indy_20160622_01": {
+   "affine": {
+    "x": [
+     0.000187870783,
+     -5.6973586e-05
+    ],
+    "y": [
+     0.000156239807,
+     -0.000146657012
+    ]
+   }
+  },
+  "indy_20160630_01": {
+   "affine": {
+    "x": [
+     0.000221797913,
+     1.0188243e-05
+    ],
+    "y": [
+     0.000312963766,
+     -0.000353320483
+    ]
+   }
+  },
+  "indy_20170131_02": {
+   "affine": {
+    "x": [
+     0.000212250543,
+     -0.00044908935
+    ],
+    "y": [
+     0.000176045084,
+     -0.000189608617
+    ]
+   }
+  }
+ },
+ "pipeline": {
+  "train": "pipeline/run_pipeline.sh train {data_dir}",
+  "generate": "pipeline/run_pipeline.sh generate {session}"
+ },
+ "notes": "Built on smallwave's SNN-FB (Apache-2.0, commit 346d5d8): the network, training, weights, read-out and architecture are theirs and untouched (SNN-FB itself builds on the NEAT baseline and J.d'Arc's GamAM-MLP, both Apache-2.0). We changed the circuit only: the netlist of the spiking-neuron datapath (rtl/neat_neuron.v), the netlist of the adder of the filter-bank neurons (module hyb_pnrn_cone in rtl/hyb_fb.v), and the declared utilisation, 22%. Every output is bit-identical to SNN-FB's, so the score is SNN-FB's. rtl/gen/ and the pipeline's maths are SNN-FB's, unchanged."
+}
