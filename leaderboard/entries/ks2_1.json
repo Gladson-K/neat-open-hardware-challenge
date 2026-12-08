@@ -1,0 +1,47 @@
+{
+ "id": "ks2_1",
+ "team": "KS^2",
+ "members": [],
+ "repository": "https://github.com/Krithik4/neat-ks2-decoder",
+ "commit": "c73c9ae706eca5c37befe565fbc017bfe85a3405",
+ "folder": "submissions/ks2_1",
+ "organisers": false,
+ "baseline": false,
+ "received": "2026-12-04T15:44:29Z",
+ "evaluated": "2026-12-06",
+ "design": "recurrent SNN 96-256-2, spike-rate-penalised training, shared ROM row decoders",
+ "clock_period_ns": 200,
+ "score_r2_mean": 0.7371905651629654,
+ "p_avg_uW_mean": 4.740284734252217,
+ "cells": 232978,
+ "cell_area_um2": 1796310,
+ "die_area_um2": 6199700,
+ "utilisation_pct": 20,
+ "eligible": true,
+ "problems": [],
+ "regeneration": {
+  "indy_20160622_01": "identical",
+  "indy_20160630_01": "identical",
+  "indy_20170131_02": "identical"
+ },
+ "regenerated_copy_evaluated": false,
+ "no_record": null,
+ "sessions": {
+  "indy_20160622_01": {
+   "r2": 0.7752157876570209,
+   "p_avg_uW": 5.672287439740246,
+   "e_bin_nJ": 22.689149758960983
+  },
+  "indy_20160630_01": {
+   "r2": 0.6673653727916782,
+   "p_avg_uW": 4.313895174202598,
+   "e_bin_nJ": 17.255580696810394
+  },
+  "indy_20170131_02": {
+   "r2": 0.7689905350401972,
+   "p_avg_uW": 4.234671588813807,
+   "e_bin_nJ": 16.93868635525523
+  }
+ },
+ "challenge_commit": "v1.0-8-g281e432"
+}

@@ -1,4 +1,4 @@
-# NEAT Open Hardware Challenge: the rules (version 1.0)
+# NEAT Open Hardware Challenge: the rules (version 1.2)
 
 An open challenge without a deadline: design the most accurate circuit that decodes the velocity of a finger from
 brain spikes, in real time, on at most 10 µW, on an open 130 nm process. Anyone may take part, alone or in a team,
@@ -12,12 +12,13 @@ We evaluate every submission with the scripts of this repository. They are the s
    the finger every 4 ms. Its ports are fixed ([INTERFACE.md](INTERFACE.md)).
 2. **What you send us.** The link to a public git repository with your circuit, the code that trains it and a short
    description ([submission_template/](submission_template/)).
-3. **What we do with it.** We train your network again on our computer, without the test data. We simulate the
-   test data of the three sessions: that gives the accuracy. We place and route your circuit with a fixed open flow and
-   simulate the routed circuit: that gives the power.
+3. **What we do with it.** We train your network again on our computer, without the test data. The data come from three
+   recording sessions of one monkey, which span seven months. We simulate the test data of each session: that gives the
+   accuracy. We place and route your circuit with a fixed open flow and simulate the routed circuit: that gives the
+   power.
 4. **When an entry is eligible.** At most 10 µW on average. Every result in time, before the next 4 ms begin. One
-   circuit for the three sessions: only parameters that are loaded at the start may differ. A layout that the flow
-   accepts. Section 2 has the complete list.
+   circuit for the three sessions: at the start of a session it may load numbers for that session, such as weights and
+   thresholds, but nothing else in it may differ. A layout that the flow accepts. Section 2 has the complete list.
 5. **The score** is the accuracy R², averaged over the three sessions. Power is not part of the score.
 6. **A record** is an eligible entry that scores at least 0.01 above the current record, or that matches the record's
    score with at most 90 % of its power. An example with invented numbers: the record is 0.726 at 7.0 µW. An entry
@@ -26,15 +27,16 @@ We evaluate every submission with the scripts of this repository. They are the s
 7. **The prize.** Each record can win a gift card worth EUR 200. The committee awards it when the entry follows
    these rules, its gain comes from a change of design or training, and our evaluation reproduces the result.
    Section 3 gives the limits.
-8. **Fair play.** Train on the training and validation blocks only. You may pick the best of several trained models
-   by its score on the test block, as we did for the baseline. Do not hide trained numbers or stored answers in your
-   Verilog, and do not build a fixed network for each session into the circuit (section 6). We run your code in a
-   sandbox, a closed environment without network: do not try to get around it. Breaking any of these counts as
-   cheating. We check every design for it ourselves and remove entries that deceive.
+8. **Fair play.** Train on the training and validation blocks only. You may pick the best of several trained models by
+   its score on the test block, as we did for the baseline, and you may choose the settings of your network and of its
+   training by that score. Do not hide trained numbers or stored answers in your Verilog, and do not build a fixed
+   network for each session into the circuit (section 6). We run your code in a sandbox, a closed environment without
+   network: do not try to get around it. Breaking any of these counts as cheating. We check every design for it
+   ourselves and remove entries that deceive.
 9. **Who decides.** A committee of three organisers of the NEAT symposium (section 4). A member takes no part in
    decisions on entries of their own group.
-10. **Changes.** These are the rules of version 1.0. We announce changes in the Discussions of the repository and
-    list them at the end of this file.
+10. **Changes.** These are the rules of version 1.2. We announce changes in the Discussions of the repository and list
+    them at the end of this file.
 
 The sections below give the details. Two technical documents belong to the rules: [flow/README.md](flow/README.md)
 describes the flow and the power measurement, and [evaluate/README.md](evaluate/README.md) the evaluation and its
@@ -101,9 +103,10 @@ The details:
 
 ## 3. Records and prizes
 
-The [leaderboard page](LEADERBOARD.md) has two tables. The first lists the records in the order in which they were
-set; its last row is the current record. The second lists every other eligible entry, ordered by score. Different
-approaches have merit beyond the score, and all of them are published in the same way.
+The [leaderboard page](LEADERBOARD.md) has two tables. The first lists the records, newest first; its first row is the
+current record. The second lists every other eligible entry, ordered by score. An entry that sets no record can still
+bring a useful idea, such as a new kind of network or a circuit that needs much less power, so we publish all of them in
+the same way.
 
 **How a record is set.** The record is a pair: the score and the average power of the entry that holds it. We take
 the submissions in the order in which their e-mails arrive. An eligible entry becomes the new record in one of two
@@ -118,17 +121,16 @@ ways:
   for less energy is progress in the sense of this challenge. It also keeps the leaderboard alive once the accuracy
   saturates: the best published decoders on these recordings reach about the level of the baseline.
 
-The baseline is the first record, with a score of 0.7259 at 5.99 µW. So the first record of a team needs a score
-of 0.736 or more, or at least the score of the baseline at 5.38 µW or less. The leaderboard page always shows
-what the next record needs. The comparison itself uses the unrounded numbers.
+The baseline is the first record, with a score of 0.7259 at 5.99 µW. The leaderboard page always shows the current
+record and what the next record needs. The comparison itself uses the unrounded numbers.
 
 **A record must change the design or the training.** An entry that differs from an earlier entry only in its seeds,
 or in which of its trained models it ships, sets no record and goes to the second table. In doubtful cases the
 committee decides.
 
 **Provisional records.** A record is provisional while a submission that arrived before it still waits for its
-evaluation: the earlier submission can still take its place. The leaderboard marks a provisional record. A waiting
-submission of the organisers makes no record provisional, because it sets no record (section 4).
+evaluation or for our review of it: the earlier submission can still take its place. The leaderboard marks a provisional
+record. A waiting submission of the organisers makes no record provisional, because it sets no record (section 4).
 
 **The prize.** A record can win a gift card worth EUR 200. The gift cards can be redeemed in the Netherlands. We
 will do our best to accommodate a winner who lives in another country. The prize is never a cash payment or a bank
@@ -189,15 +191,15 @@ rules, and on changes to these rules.
   no labels (section 8, step 1). The parameters from this run are the official ones. So a pipeline must give the same
   result on every run: fixed seeds, deterministic settings of its libraries, statistics computed in float64.
   [FAQ.md](FAQ.md) says what to expect when our computer differs from yours.
-* **Choosing among trained models by their test score is allowed, for every team alike.** The test labels are
-  public, so it could not be prevented. It is a choice and never training, and on its own it sets no record
-  (section 3). In practice you train your final recipe with several seeds at home, score each model on the test
-  block, and write the seed of the model you chose into your pipeline. Our run trains that one model again, and ends
-  with your weights only if your training gives the same results on our computer. Otherwise our run is like another
-  seed. On the CPU, training can give the same results on other computers with an Intel processor. On an AMD
-  processor, our training runs with PyTorch gave other weights. On a GPU, only the same GPU model gives the same results
-  ([FAQ.md](FAQ.md#the-evaluation)). The baseline is the best of 50 pairs of seeds, and the alternative baseline the
-  best of ten seeds. The spread between seeds bounds what such a choice can gain: over its 50 pairs of seeds the
+* **Choosing settings or trained models by their test score is allowed, for every team alike.** The test labels are
+  public, so we could neither prevent nor check it. Choosing among trained models is a choice and never training, and on
+  its own it sets no record (section 3). In practice you train your final recipe with several seeds at home, score each
+  model on the test block, and write the seed of the model you chose into your pipeline. Our run trains that one model
+  again, and ends with your weights only if your training gives the same results on our computer. Otherwise our run is
+  like another seed. On the CPU, training can give the same results on other computers with an Intel processor. On an
+  AMD processor, our training runs with PyTorch gave other weights. On a GPU, only the same GPU model gives the same
+  results ([FAQ.md](FAQ.md#the-evaluation)). The baseline is the best of 50 pairs of seeds, and the alternative baseline
+  the best of ten seeds. The spread between seeds bounds what such a choice can gain: over its 50 pairs of seeds the
   recipe of the baseline gives 0.648 to 0.726, with a mean of 0.705. While you develop, compare your ideas on the
   validation block.
 * **Adaptation while decoding** is allowed only when the circuit does it, so that it is paid for in power.
@@ -208,11 +210,12 @@ rules, and on changes to these rules.
 
 ## 6. What you submit
 
-A public git repository of its own, with the same folders and files as
-[`submission_template/`](submission_template/) at its top, under an open licence. Send its address and the commit
-hash to **info@neat-symposium.org**. We check the files and add the submission to the list on the leaderboard page.
-If something is missing, we tell you as soon as possible. We process submissions in the order in which they arrive.
-The repository contains:
+A public git repository of its own, with the same folders and files as [`submission_template/`](submission_template/) at
+its top, under an open licence. Send its address and the commit hash to **info@neat-symposium.org**. If the e-mail names
+no commit, we take the newest commit of the branch that you name, or of the default branch, that was pushed before your
+e-mail, and tell you which one. We check the files and add the submission to the queue on the leaderboard page, with the
+name of its design and a link to the commit. If something is missing, we tell you as soon as possible. We process
+submissions in the order in which they arrive. The repository contains:
 
 * **`submission.json`**: the name of the team; a short name of the design; the list of Verilog files; the clock
   period; the utilisation; the SRAM22 blocks, if any; the two commands of the pipeline; and the read-out constants
@@ -266,14 +269,15 @@ of the new e-mail. You can also withdraw a submission while it waits. Once an ev
 the end. The committee may count teams that share members as one team.
 
 **What we keep, and names.** We keep the evaluated files of every evaluated commit in this repository, in
-`submissions/<id>/`, with the report of the evaluation: `pipeline/`, `rtl/`, `submission.json`, the description and
-the licence file. The evaluation uses these files and nothing else of your repository. We keep them so that the
-tables stay reproducible when a repository disappears. When they are very large, we decide case by case how to keep
-them. These files are public and stay in the history of this repository, so put into them only what you are happy
-to publish. The tables show the name of the team. The names of its members are published with the entry when
-`submission.json` lists them (`members`), in `leaderboard/entries/<id>.json` and in `submissions/<id>/`. If you
-prefer not to publish the names, leave the field out and send the names in your e-mail. They are then known to the
-committee only.
+`submissions/<id>/`, with the report of the evaluation: `pipeline/`, `rtl/`, `submission.json`, the description with the
+pictures that a `README.md` shows from your repository (PNG, JPEG, GIF, SVG or WebP, up to 10 MB in all), and the
+licence file. The evaluation uses nothing else of your repository. We keep them so that the tables stay reproducible
+when a repository disappears. When they are very large, we decide case by case how to keep them. These files are public
+and stay in the history of this repository, so put into them only what you are happy to publish. This includes
+`submission.json` as a whole, with the address in `contact` if you give one. The tables show the name of the team. The
+names of its members are published with the entry when `submission.json` lists them (`members`), in
+`leaderboard/entries/<id>.json` and in `submissions/<id>/`. If you prefer not to publish the names, leave the field out
+and send the names in your e-mail. They are then known to the committee only.
 
 ## 7. The flow
 
@@ -350,14 +354,16 @@ home ([evaluate/README.md](evaluate/README.md)).
 6. **Power**, on the 5000-bin windows of the three sessions. The outputs of the routed circuit must equal those of
    your Verilog.
 7. **Tables.** We store the evaluated files with their report in `submissions/<id>/`, also for an entry that is not
-   eligible. An eligible entry is added to the tables of the leaderboard.
+   eligible. The note `EVALUATION.md` in that folder also explains the design in brief. We review each evaluation
+   before we publish it: until then, the submission is "in review" in the queue. After the review, an eligible entry
+   is added to the tables of the leaderboard.
 
 A simulation that does not end is stopped, and the entry is then not eligible. The limits are 1 hour plus 2
 seconds per bin for the simulation of the Verilog and of the synthesis view, 1 hour plus 60 seconds per bin for the
 routed circuit, and 12 hours for a compilation. The baseline stays far below these limits.
 
-Submissions are evaluated one after the other, in the order in which they arrive. We aim to finish each within two
-weeks of its e-mail ([FAQ.md](FAQ.md#the-evaluation)).
+We start the evaluations in the order in which the submissions arrive, sometimes more than one at a time. We aim to
+finish each within two weeks of its e-mail ([FAQ.md](FAQ.md#the-evaluation)).
 
 ## 9. Openness and conduct
 
@@ -396,3 +402,5 @@ force when it arrived. An error in the flow or in the scripts is corrected for e
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 1 December 2026 | the first public version |
+| 1.1 | 4 December 2026 | the settings of a network and of its training may also be chosen by the test score (sections 1 and 5); the leaderboard shows the queue, with the design of each submission and a link to its commit, and an evaluated entry is published after our review (sections 3, 6 and 8); `submission.json` is published whole, with `contact` (section 6); the note `EVALUATION.md` describes each design in brief (section 8) |
+| 1.2 | 5 December 2026 | an e-mail without a commit hash: we take the newest commit pushed before it; we also keep the pictures that a `README.md` shows (section 6) |

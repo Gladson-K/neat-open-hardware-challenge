@@ -2,38 +2,62 @@
 
 Prizes are being awarded for new records.
 
-**Current record: 0.7259 at 5.99 µW (baseline).** The next record needs a score of 0.736 or more, or at least the record's score at 5.38 µW or less. The comparison uses the unrounded numbers.
+**Current record: 0.7625 at 5.20 µW (MASIHA).** The next record needs a score of 0.773 or more, or at least the record's score at 4.67 µW or less. The comparison uses the unrounded numbers.
 
 ## Records
 
-The records, in the order in which they were set. The last row is the current record. A record is an eligible entry that scores at least 0.01 above the record before it, or that matches its score with at most 90 % of its power ([RULES.md](RULES.md), section 3). A provisional record can still be replaced by a submission that arrived before it and waits for its evaluation.
+The records, newest first. The first row is the current record. A record is an eligible entry that scores at least 0.01 above the record before it, or that matches its score with at most 90 % of its power ([RULES.md](RULES.md), section 3). A provisional record can still be replaced by a submission that arrived before it and waits for its evaluation or for our review.
 
-| evaluated | team | design | score R² | power µW | cells | area mm² (utilisation) | clock | improvement |
+| received (UTC) | team | design | score R² | power µW | cells | area mm² (utilisation) | clock | improvement |
 |---|---|---|---|---|---|---|---|---|
-| 2026-11-30 | baseline | [recurrent SNN 96-256-2, hardwired hidden layers, read-out in flip-flops](submissions/baseline/) | 0.7259 | 5.99 | 260 250 | 7.13 (20 %) | 5 MHz | first record |
+| 2026-12-07 00:34:00 | MASIHA | [hybrid: filter-bank network with a dead-band on a lean circuit + 2 sparse SNNs](submissions/masiha_3/EVALUATION.md) | 0.7625 | 5.20 | 243 892 | 7.88 (20 %) | 5 MHz | 31 % less power |
+| 2026-12-06 04:07:19 | Akshobhya | [SNN-FB, lower power: 3x80 recurrent SNN + filter-bank PoT net, rebuilt netlists](submissions/akshobhya_2/EVALUATION.md) | 0.7614 | 7.56 | 271 693 | 7.15 (22 %) | 5 MHz | 13 % less power |
+| 2026-12-04 12:26:10 | smallwave | [SNN-FB: 3x80 recurrent SNN + filter-bank PoT net, joint integer read-out](submissions/smallwave_2/EVALUATION.md) | 0.7614 | 8.69 | 280 978 | 8.30 (20 %) | 5 MHz | +0.017 R² |
+| 2026-12-03 13:34:19 | J.d'Arc | [GamAM-MLP (Delta-Event PoT3)](submissions/jdarc_1/EVALUATION.md) | 0.7447 | 6.37 | 180 754 | 5.96 (20 %) | 5 MHz | +0.019 R² |
+| 2026-11-27 | baseline | [recurrent SNN 96-256-2, hardwired hidden layers, read-out in flip-flops](submissions/baseline/EVALUATION.md) | 0.7259 | 5.99 | 260 250 | 7.13 (20 %) | 5 MHz | first record |
 
 ## Other eligible entries
 
-Every other eligible entry, ordered by score. Different approaches have merit beyond the score. All of them are published, and all teams are invited to the summary paper.
+Every other eligible entry, ordered by score. An entry that sets no record can still bring a useful idea, such as a new kind of network or a circuit that needs much less power. All of them are published, and all teams are invited to the summary paper.
 
-| evaluated | team | design | score R² | power µW | cells | area mm² (utilisation) | clock |
+| received (UTC) | team | design | score R² | power µW | cells | area mm² (utilisation) | clock |
 |---|---|---|---|---|---|---|---|
-| 2026-11-30 | alternative baseline † | [recurrent SNN 96-96-2, input weights of 80 neurons in SRAM22, latch read-out](submissions/alternative_baseline/) | 0.6489 | 7.59 | 61 831 | 2.98 (20 %) | 5 MHz |
+| 2026-12-05 22:53:00 | MASIHA | [hybrid: 4-bit filter-bank network + two sparse spiking networks, one read-out](submissions/masiha_2/EVALUATION.md) | 0.7628 | 8.63 | 265 819 | 8.71 (20 %) | 5 MHz |
+| 2026-12-04 08:40:45 | MASIHA | [sparse recurrent SNN 96-288-2, coarse weights, one clock gate per neuron](submissions/masiha_1/EVALUATION.md) | 0.7383 | 3.61 | 162 388 | 5.81 (20 %) | 5 MHz |
+| 2026-12-04 15:44:29 | KS^2 | [recurrent SNN 96-256-2, spike-rate-penalised training, shared ROM row decoders](submissions/ks2_1/EVALUATION.md) | 0.7372 | 4.74 | 232 978 | 6.20 (20 %) | 5 MHz |
+| 2026-12-04 06:59:15 | smallwave | [SNN-3x80: recurrent SNN 96-240-2, three networks of 80, weights x8](submissions/smallwave_1/EVALUATION.md) | 0.7309 | 4.46 | 181 432 | 5.28 (20 %) | 5 MHz |
+| 2026-12-05 04:57:07 | Akshobhya | [Recurrent SNN 96-256-2: ABC-searched neuron netlists, 7x32 one-hot row select](submissions/akshobhya_1/EVALUATION.md) | 0.7259 | 4.94 | 250 867 | 6.22 (22 %) | 5 MHz |
+| 2026-11-27 | alternative baseline (organisers) | [recurrent SNN 96-96-2, input weights of 80 neurons in SRAM22, latch read-out](submissions/alternative_baseline/EVALUATION.md) | 0.6489 | 7.59 | 61 831 | 2.98 (20 %) | 5 MHz |
 
-† entry of the organisers: listed, sets no record and wins no prize.
+## The queue
 
-## Received submissions
+The submissions that wait for their evaluation, are in evaluation, or are evaluated and in our review, in the order in which they arrived. We start their evaluations in this order. The name of a design links to the team's repository at the submitted commit. After the review, an eligible entry moves to the tables above. A team has one submission waiting at a time: a newer one replaces it.
 
-Every submission we received, newest first. A team has one submission waiting at a time: a newer one replaces it.
+No submission is in the queue.
 
-No submission has been received yet.
+## All submissions
+
+Every submission we received, newest first.
+
+| received (UTC) | team | design | status |
+|---|---|---|---|
+| 2026-12-07 00:34:00 | MASIHA | [hybrid: filter-bank network with a dead-band on a lean circuit + 2 sparse SNNs](https://github.com/aminyld/MASIHA/tree/0829bdd2f2ba544d4d19cb6a7d2c856648a9ce3d) | [evaluated](submissions/masiha_3/EVALUATION.md) |
+| 2026-12-06 04:07:19 | Akshobhya | [SNN-FB, lower power: 3x80 recurrent SNN + filter-bank PoT net, rebuilt netlists](https://github.com/noahwithoutark22/neat-snnfb-lowpower-akshobhya/tree/64db8d9fa324dc082506ce8ba53dcbb13a9bb921) | [evaluated](submissions/akshobhya_2/EVALUATION.md) |
+| 2026-12-05 22:53:00 | MASIHA | [hybrid: 4-bit filter-bank network + two sparse spiking networks, one read-out](https://github.com/aminyld/MASIHA_v2/tree/2c44744915b677c7564fb0bbcecf0516ba866663) | [evaluated](submissions/masiha_2/EVALUATION.md) |
+| 2026-12-05 04:57:07 | Akshobhya | [Recurrent SNN 96-256-2: ABC-searched neuron netlists, 7x32 one-hot row select](https://github.com/noahwithoutark22/neat-submission-akshobhya/tree/73fc299e365611bd81da5f418443667d7b5d80c3) | [evaluated](submissions/akshobhya_1/EVALUATION.md) |
+| 2026-12-04 15:44:29 | KS^2 | [recurrent SNN 96-256-2, spike-rate-penalised training, shared ROM row decoders](https://github.com/Krithik4/neat-ks2-decoder/tree/c73c9ae706eca5c37befe565fbc017bfe85a3405) | [evaluated](submissions/ks2_1/EVALUATION.md) |
+| 2026-12-04 12:26:10 | smallwave | [SNN-FB: 3x80 recurrent SNN + filter-bank PoT net, joint integer read-out](https://github.com/joeldanphilip/neat-submission/tree/346d5d8cbf0ebd22da6f0d815fb40355822236c1) | [evaluated](submissions/smallwave_2/EVALUATION.md) |
+| 2026-12-04 08:40:45 | MASIHA | [sparse recurrent SNN 96-288-2, coarse weights, one clock gate per neuron](https://github.com/aminyld/MASIHA/tree/c5b35c09d9e928a38f1308e232e0fb653360b680) | [evaluated](submissions/masiha_1/EVALUATION.md) |
+| 2026-12-04 06:59:15 | smallwave | [SNN-3x80: recurrent SNN 96-240-2, three networks of 80, weights x8](https://github.com/joeldanphilip/neat-submission/tree/a119420929f1b074275f77764edafeeb4002406c) | [evaluated](submissions/smallwave_1/EVALUATION.md) |
+| 2026-12-03 13:34:19 | J.d'Arc | [GamAM-MLP (Delta-Event PoT3)](https://github.com/bochencs/neat-gamam-pot3/tree/6d2ed863b21c007bbc6e80ac60e2376f36558513) | [evaluated](submissions/jdarc_1/EVALUATION.md) |
 
 ## How to read the columns
 
+- **received (UTC)**: when the submission arrived. We judge records in this order.
 - **score R²**: the mean R² over the test blocks of the three sessions.
 - **power µW**: the average power over the first 5000 test bins, the mean of the three sessions.
 - **cells**: the standard cells of the layout, tap and fill cells not counted.
 - **area**: the area of the die, with the utilisation at which it was placed.
 - **clock**: the clock frequency while the circuit works.
 
-The name of a design links to its evaluated files and to the report of its evaluation.
+The name of a design links to the note on its evaluation, in the folder of its evaluated files. The note also explains the design in brief.

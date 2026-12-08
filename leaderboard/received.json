@@ -1,1 +1,83 @@
-[]
+[
+ {
+  "id": "jdarc_1",
+  "team": "J.d'Arc",
+  "received": "2026-12-03T13:34:19Z",
+  "status": "evaluated",
+  "design": "GamAM-MLP (Delta-Event PoT3)",
+  "repository": "https://github.com/bochencs/neat-gamam-pot3",
+  "commit": "6d2ed863b21c007bbc6e80ac60e2376f36558513"
+ },
+ {
+  "id": "smallwave_1",
+  "team": "smallwave",
+  "received": "2026-12-04T06:59:15Z",
+  "status": "evaluated",
+  "design": "SNN-3x80: recurrent SNN 96-240-2, three networks of 80, weights x8",
+  "repository": "https://github.com/joeldanphilip/neat-submission",
+  "commit": "a119420929f1b074275f77764edafeeb4002406c"
+ },
+ {
+  "id": "masiha_1",
+  "team": "MASIHA",
+  "received": "2026-12-04T08:40:45Z",
+  "status": "evaluated",
+  "design": "sparse recurrent SNN 96-288-2, coarse weights, one clock gate per neuron",
+  "repository": "https://github.com/aminyld/MASIHA",
+  "commit": "c5b35c09d9e928a38f1308e232e0fb653360b680"
+ },
+ {
+  "id": "smallwave_2",
+  "team": "smallwave",
+  "received": "2026-12-04T12:26:10Z",
+  "status": "evaluated",
+  "design": "SNN-FB: 3x80 recurrent SNN + filter-bank PoT net, joint integer read-out",
+  "repository": "https://github.com/joeldanphilip/neat-submission",
+  "commit": "346d5d8cbf0ebd22da6f0d815fb40355822236c1"
+ },
+ {
+  "id": "akshobhya_1",
+  "team": "Akshobhya",
+  "received": "2026-12-05T04:57:07Z",
+  "status": "evaluated",
+  "design": "Recurrent SNN 96-256-2: ABC-searched neuron netlists, 7x32 one-hot row select",
+  "repository": "https://github.com/noahwithoutark22/neat-submission-akshobhya",
+  "commit": "73fc299e365611bd81da5f418443667d7b5d80c3"
+ },
+ {
+  "id": "ks2_1",
+  "team": "KS^2",
+  "received": "2026-12-04T15:44:29Z",
+  "status": "evaluated",
+  "design": "recurrent SNN 96-256-2, spike-rate-penalised training, shared ROM row decoders",
+  "repository": "https://github.com/Krithik4/neat-ks2-decoder",
+  "commit": "c73c9ae706eca5c37befe565fbc017bfe85a3405"
+ },
+ {
+  "id": "masiha_2",
+  "team": "MASIHA",
+  "received": "2026-12-05T22:53:00Z",
+  "status": "evaluated",
+  "design": "hybrid: 4-bit filter-bank network + two sparse spiking networks, one read-out",
+  "repository": "https://github.com/aminyld/MASIHA_v2",
+  "commit": "2c44744915b677c7564fb0bbcecf0516ba866663"
+ },
+ {
+  "id": "akshobhya_2",
+  "team": "Akshobhya",
+  "received": "2026-12-06T04:07:19Z",
+  "status": "evaluated",
+  "design": "SNN-FB, lower power: 3x80 recurrent SNN + filter-bank PoT net, rebuilt netlists",
+  "repository": "https://github.com/noahwithoutark22/neat-snnfb-lowpower-akshobhya",
+  "commit": "64db8d9fa324dc082506ce8ba53dcbb13a9bb921"
+ },
+ {
+  "id": "masiha_3",
+  "team": "MASIHA",
+  "received": "2026-12-07T00:34:00Z",
+  "status": "evaluated",
+  "design": "hybrid: filter-bank network with a dead-band on a lean circuit + 2 sparse SNNs",
+  "repository": "https://github.com/aminyld/MASIHA",
+  "commit": "0829bdd2f2ba544d4d19cb6a7d2c856648a9ce3d"
+ }
+]

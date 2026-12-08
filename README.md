@@ -25,8 +25,9 @@ design, the [word list](FAQ.md#words-used-in-this-repository) explains our terms
 
 *Two seconds of test data. Over all test data of the three sessions the baseline reaches R² 0.726.*
 
-**The record to beat** is R² 0.726 at 5.99 µW. It is held by our baseline, a spiking neural network of 256
-neurons. Beat it by 0.01, or match it with 10 % less power, and your team holds the record.
+**The record to beat** is on the [leaderboard page](LEADERBOARD.md). Our baseline, a spiking neural network of 256
+neurons, set the first one: R² 0.726 at 5.99 µW. Beat the current record by 0.01, or match its score with 10 % less
+power, and your team holds the record.
 
 **What you can win.** Every new record can win a gift card worth EUR 200, as long as the budget of our sponsor
 lasts. The [leaderboard](LEADERBOARD.md) says whether prizes are still awarded. Record holders are invited to present
@@ -160,8 +161,8 @@ An entry that stays within 10 µW and passes the checks is listed on the [leader
     git rev-parse HEAD     # the commit hash that you send us
     ```
     Send the address and the commit hash to info@neat-symposium.org. We check the files of your repository and add
-    your submission to the list on the [leaderboard page](LEADERBOARD.md). If something is missing, we tell you as
-    soon as possible. Submissions are evaluated one after the other, in the order in which they arrive
+    your submission to the queue on the [leaderboard page](LEADERBOARD.md). If something is missing, we tell you as
+    soon as possible. We start the evaluations in the order in which the submissions arrive
     ([what happens then](FAQ.md#the-evaluation)).
 
 ## What is in this repository

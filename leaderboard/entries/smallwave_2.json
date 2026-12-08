@@ -1,0 +1,47 @@
+{
+ "id": "smallwave_2",
+ "team": "smallwave",
+ "members": [],
+ "repository": "https://github.com/joeldanphilip/neat-submission",
+ "commit": "346d5d8cbf0ebd22da6f0d815fb40355822236c1",
+ "folder": "submissions/smallwave_2",
+ "organisers": false,
+ "baseline": false,
+ "received": "2026-12-04T12:26:10Z",
+ "evaluated": "2026-12-06",
+ "design": "SNN-FB: 3x80 recurrent SNN + filter-bank PoT net, joint integer read-out",
+ "clock_period_ns": 200,
+ "score_r2_mean": 0.7613665436372518,
+ "p_avg_uW_mean": 8.688018189367602,
+ "cells": 280978,
+ "cell_area_um2": 2255660,
+ "die_area_um2": 8299990,
+ "utilisation_pct": 20,
+ "eligible": true,
+ "problems": [],
+ "regeneration": {
+  "indy_20160622_01": "identical",
+  "indy_20160630_01": "identical",
+  "indy_20170131_02": "identical"
+ },
+ "regenerated_copy_evaluated": false,
+ "no_record": null,
+ "sessions": {
+  "indy_20160622_01": {
+   "r2": 0.8038287448809915,
+   "p_avg_uW": 10.299605542426404,
+   "e_bin_nJ": 41.198422169705616
+  },
+  "indy_20160630_01": {
+   "r2": 0.6835425735423006,
+   "p_avg_uW": 7.8054340810299205,
+   "e_bin_nJ": 31.221736324119682
+  },
+  "indy_20170131_02": {
+   "r2": 0.796728312488463,
+   "p_avg_uW": 7.959014944646482,
+   "e_bin_nJ": 31.83605977858593
+  }
+ },
+ "challenge_commit": "v1.0-8-g281e432"
+}

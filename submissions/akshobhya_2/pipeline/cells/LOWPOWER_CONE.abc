@@ -1,0 +1,9 @@
+strash
+refactor -z
+dc2
+resub -K 8 -N 2
+resub -K 8 -N 2
+resub -K 8 -N 2
+&get -n; &st; &deepsyn -T 3; &put
+resub -K 6
+amap -m

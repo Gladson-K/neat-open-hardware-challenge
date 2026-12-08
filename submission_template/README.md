@@ -158,8 +158,9 @@ mysub/
   README.md or a PDF       the network, the circuit and what you learned (a PDF: two to four pages)
 ```
 
-The evaluation uses and keeps `pipeline/`, `rtl/`, `submission.json`, the description and the licence file, and
-nothing else of your repository. When these files are very large, we decide case by case how to keep them.
+The evaluation uses and keeps `pipeline/`, `rtl/`, `submission.json`, the description and the licence file, and nothing
+else of your repository. We also keep the pictures that your `README.md` shows from your repository (PNG, JPEG, GIF, SVG
+or WebP, up to 10 MB in all). When these files are very large, we decide case by case how to keep them.
 
 **`rtl/`** holds the Verilog that you write: synthesisable Verilog-2005 or SystemVerilog. Trained numbers do not
 belong in these files. They belong in `rtl/gen/`, which your pipeline writes. We train your network again, and what

@@ -19,7 +19,7 @@
 //   LOAD_HEX (the configuration image, $readmemh format: "@address data" lines)
 //   MAX_TOKENS (1500000)  RESET_CYCLES (20)  LOAD_CYCLES (1000000)  RELEASE_CYCLES (1024)
 //   TIMEOUT_BINS (2: no output, or an event not accepted, within 2 bins = failure)
-//   SDF_ANNOTATE (SDF file of a routed netlist)  PROGRESS (a line every 1000 bins)
+//   SDF_ANNOTATE (SDF file of a routed netlist)  PROGRESS (a line every 1000 bins, written at once)
 //   DUMP_PATH / DUMP_LEVEL / DUMP_MODULE (waveform from the window start, e.g. into a FIFO for the toggle counter)
 module tb_neat;
 `ifndef CLK_PERIOD_NS
@@ -229,8 +229,10 @@ module tb_neat;
         t_act = t_act + ($realtime - t_act0);
         if ($realtime - t_act0 > t_act_max) t_act_max = $realtime - t_act0;
 `ifdef PROGRESS
-        if ((k + 1) % 1000 == 0)
+        if ((k + 1) % 1000 == 0) begin
           $display("TB: bin %0d of %0d (t=%0.1f ms, overruns %0d)", k + 1, n_bins, $realtime / 1.0e6, overruns);
+          $fflush;                                     // the log and the outputs so far, visible during a long run
+        end
 `endif
       end
     end

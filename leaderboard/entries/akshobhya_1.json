@@ -1,0 +1,49 @@
+{
+ "id": "akshobhya_1",
+ "team": "Akshobhya",
+ "members": [
+  "Yash Dubey"
+ ],
+ "repository": "https://github.com/noahwithoutark22/neat-submission-akshobhya",
+ "commit": "73fc299e365611bd81da5f418443667d7b5d80c3",
+ "folder": "submissions/akshobhya_1",
+ "organisers": false,
+ "baseline": false,
+ "received": "2026-12-05T04:57:07Z",
+ "evaluated": "2026-12-06",
+ "design": "Recurrent SNN 96-256-2: ABC-searched neuron netlists, 7x32 one-hot row select",
+ "clock_period_ns": 200,
+ "score_r2_mean": 0.7259031368378607,
+ "p_avg_uW_mean": 4.94145335475298,
+ "cells": 250867,
+ "cell_area_um2": 1792510,
+ "die_area_um2": 6219530,
+ "utilisation_pct": 22,
+ "eligible": true,
+ "problems": [],
+ "regeneration": {
+  "indy_20160622_01": "identical",
+  "indy_20160630_01": "identical",
+  "indy_20170131_02": "identical"
+ },
+ "regenerated_copy_evaluated": false,
+ "no_record": null,
+ "sessions": {
+  "indy_20160622_01": {
+   "r2": 0.7635901129855694,
+   "p_avg_uW": 5.8557173611298055,
+   "e_bin_nJ": 23.422869444519222
+  },
+  "indy_20160630_01": {
+   "r2": 0.6387408978025113,
+   "p_avg_uW": 4.429201706282761,
+   "e_bin_nJ": 17.716806825131044
+  },
+  "indy_20170131_02": {
+   "r2": 0.775378399725501,
+   "p_avg_uW": 4.5394409968463725,
+   "e_bin_nJ": 18.15776398738549
+  }
+ },
+ "challenge_commit": "v1.0-8-g281e432"
+}

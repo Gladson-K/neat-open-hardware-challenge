@@ -1,0 +1,49 @@
+{
+ "id": "akshobhya_2",
+ "team": "Akshobhya",
+ "members": [
+  "Yash Dubey"
+ ],
+ "repository": "https://github.com/noahwithoutark22/neat-snnfb-lowpower-akshobhya",
+ "commit": "64db8d9fa324dc082506ce8ba53dcbb13a9bb921",
+ "folder": "submissions/akshobhya_2",
+ "organisers": false,
+ "baseline": false,
+ "received": "2026-12-06T04:07:19Z",
+ "evaluated": "2026-12-07",
+ "design": "SNN-FB, lower power: 3x80 recurrent SNN + filter-bank PoT net, rebuilt netlists",
+ "clock_period_ns": 200,
+ "score_r2_mean": 0.7613665436372518,
+ "p_avg_uW_mean": 7.556054405287568,
+ "cells": 271693,
+ "cell_area_um2": 2139120,
+ "die_area_um2": 7154850,
+ "utilisation_pct": 22,
+ "eligible": true,
+ "problems": [],
+ "regeneration": {
+  "indy_20160622_01": "identical",
+  "indy_20160630_01": "identical",
+  "indy_20170131_02": "identical"
+ },
+ "regenerated_copy_evaluated": false,
+ "no_record": null,
+ "sessions": {
+  "indy_20160622_01": {
+   "r2": 0.8038287448809915,
+   "p_avg_uW": 8.931718999712599,
+   "e_bin_nJ": 35.726875998850396
+  },
+  "indy_20160630_01": {
+   "r2": 0.6835425735423006,
+   "p_avg_uW": 6.793234939944287,
+   "e_bin_nJ": 27.172939759777147
+  },
+  "indy_20170131_02": {
+   "r2": 0.796728312488463,
+   "p_avg_uW": 6.943209276205819,
+   "e_bin_nJ": 27.772837104823278
+  }
+ },
+ "challenge_commit": "v1.0-8-g281e432"
+}

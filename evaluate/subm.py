@@ -13,8 +13,9 @@ is a warning ("needed before you submit"), and with --submitted (evaluate/submit
 refusal. --check-generated checks what a pipeline produced (evaluate/regenerate.sh): the tree, its files as Verilog
 files, and the read-out constants. --pipeline prints TRAIN_CMD and GEN_CMD. --copy copies what the evaluation uses
 and keeps of a submission (KEPT_DIRS and KEPT_FILES: pipeline/, rtl/, submission.json, the description README.md or
-a PDF, and the licence file) to a new directory, as cp -a does; with --without-generated, rtl/gen/ is left out (the
-copy of evaluate/regenerate.sh).
+a PDF, and the licence file; and the pictures that README.md shows, pictures()) to a new directory, as cp -a does;
+with --without-generated, rtl/gen/ is left out (the copy of evaluate/regenerate.sh). --check warns about a picture
+that README.md shows but that is not kept.
 evaluate/submit.sh evaluates such a copy and stores it in submissions/<id>/.
 A refused submission gets a message and exit status 2.
 
@@ -38,11 +39,13 @@ import glob
 import json
 import math
 import os
+import posixpath
 import re
 import shlex
 import shutil
 import stat
 import sys
+import urllib.parse
 from pathlib import Path
 
 USAGE = """%(prog)s <submission.json> [session]
@@ -66,6 +69,13 @@ KEPT_DIRS = ("pipeline", "rtl")        # what the evaluation uses and keeps of a
 KEPT_FILES = ("submission.json", "README.md", "*.pdf", "LICEN[CS]E*", "COPYING*")       # ... and at its top level
 NEEDED = {"a licence file (LICENSE*, LICENCE* or COPYING*)": ("LICEN[CS]E*", "COPYING*"),     # at the top level
           "a description (README.md or a PDF)": ("README.md", "*.pdf")}
+PICTURE_SUFFIXES = (".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp")   # the pictures that README.md shows ...
+MAX_PICTURES_MB = 10                                                     # ... are kept up to this size in all
+STORED = ("evaluation", "EVALUATION.md")       # what evaluate/submit.sh adds to the stored copy: no picture goes there
+PICTURE_LINK = re.compile(r"!\[[^\]\n]*\]\(\s*<?([^\s)>]+)"                     # Markdown: ![text](path "title")
+                          r"|<img\b[^>]*?\bsrc\s*=\s*[\"']([^\"']+)[\"']"         # HTML: <img src="path">
+                          r"|^ {0,3}\[[^\]\n]+\]:[ \t]*<?([^\s>]+)",              # a link definition: [label]: path
+                          re.IGNORECASE | re.MULTILINE)
 VERILOG = (".v", ".sv", ".vh", ".svh")
 # the system tasks and functions that read or write files or run commands: IEEE 1364-2005 (17.2, 18, annex C), IEEE
 # 1800-2017 (21.3 to 21.7, annex D) and those that Icarus Verilog 14 and Yosys 0.62 add ($system of other simulators)
@@ -395,9 +405,47 @@ def kept(base):
     return names
 
 
+def picture_path(target):
+    """The relative path of a picture that README.md shows (a link target), or None for anything else: an address, an
+    absolute path, a path that leaves the folder or another suffix."""
+    path = urllib.parse.unquote(target.split("#")[0].split("?")[0])
+    if (not path or re.match(r"[A-Za-z][A-Za-z0-9+.-]*:", path) or path.startswith("/") or "\\" in path
+            or "\0" in path or not path.lower().endswith(PICTURE_SUFFIXES)):
+        return None
+    path = posixpath.normpath(path)
+    return None if path == ".." or path.startswith("../") else path
+
+
+def pictures(base):
+    """The pictures that the description README.md shows from the submission (RULES.md, section 6), as relative paths
+    in the order of README.md, and the ones it shows but that are not kept, with the reason. A picture is the target
+    of a Markdown image, an HTML img tag or a link definition: a relative path, without "..", to a regular file with a
+    suffix of PICTURE_SUFFIXES, reached without a symbolic link. Pictures in KEPT_DIRS are kept with their folder;
+    none is kept in STORED. They are kept up to MAX_PICTURES_MB MB in all, the first ones first."""
+    if not plain_file(base, "README.md"):
+        return [], []
+    with open(os.path.join(base, "README.md"), encoding="utf-8", errors="replace") as f:
+        text = f.read()
+    keep, left_out, total = [], [], 0
+    for match in PICTURE_LINK.finditer(text):
+        path = picture_path(next(group for group in match.groups() if group))
+        if path is None or path in keep or path in (p for p, _ in left_out) or path.split("/")[0] in KEPT_DIRS:
+            continue
+        if not plain_file(base, path):
+            left_out.append((path, "not a regular file of the repository"))
+        elif path.split("/")[0] in STORED:
+            left_out.append((path, "the folder evaluation/ holds our report"))
+        elif total + os.path.getsize(os.path.join(base, path)) > MAX_PICTURES_MB * 1e6:
+            left_out.append((path, f"beyond {MAX_PICTURES_MB} MB of pictures in all"))
+        else:
+            keep.append(path)
+            total += os.path.getsize(os.path.join(base, path))
+    return keep, left_out
+
+
 def copy(source, target, generated=True):
-    """Copy what the evaluation uses and keeps of a submission (kept()) to the new directory target, as cp -a does:
-    symbolic links as links, modes and times kept; rtl/gen/ only when generated."""
+    """Copy what the evaluation uses and keeps of a submission (kept() and pictures()) to the new directory target, as
+    cp -a does: symbolic links as links, modes and times kept; rtl/gen/ only when generated."""
     os.makedirs(target)
     for name in kept(source):
         src, dst = os.path.join(source, name), os.path.join(target, name)
@@ -409,6 +457,9 @@ def copy(source, target, generated=True):
             shutil.copytree(src, dst, symlinks=True, ignore=skip)
         else:
             shutil.copy2(src, dst)
+    for path in pictures(source)[0]:
+        os.makedirs(os.path.dirname(os.path.join(target, path)), exist_ok=True)
+        shutil.copy2(os.path.join(source, path), os.path.join(target, path))
 
 
 def missing(base):
@@ -437,7 +488,10 @@ def check(base, sessions, generated_only=False, submitted=False):
         problems += absent
     if problems:
         raise Refused("\n".join(problems))
-    return [] if submitted else [f"{message}: needed before you submit (RULES.md, section 6)" for message in absent]
+    left_out = [] if generated_only else [f"README.md shows the picture {path}, which is not kept: {reason}"
+                                          for path, reason in pictures(base)[1]]
+    return left_out + ([] if submitted else
+                       [f"{message}: needed before you submit (RULES.md, section 6)" for message in absent])
 
 
 def arguments():

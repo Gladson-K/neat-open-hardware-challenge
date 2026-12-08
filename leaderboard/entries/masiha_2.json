@@ -1,0 +1,47 @@
+{
+ "id": "masiha_2",
+ "team": "MASIHA",
+ "members": [],
+ "repository": "https://github.com/aminyld/MASIHA_v2",
+ "commit": "2c44744915b677c7564fb0bbcecf0516ba866663",
+ "folder": "submissions/masiha_2",
+ "organisers": false,
+ "baseline": false,
+ "received": "2026-12-05T22:53:00Z",
+ "evaluated": "2026-12-06",
+ "design": "hybrid: 4-bit filter-bank network + two sparse spiking networks, one read-out",
+ "clock_period_ns": 200,
+ "score_r2_mean": 0.7627726913369086,
+ "p_avg_uW_mean": 8.627338000371166,
+ "cells": 265819,
+ "cell_area_um2": 2456810,
+ "die_area_um2": 8714360,
+ "utilisation_pct": 20,
+ "eligible": true,
+ "problems": [],
+ "regeneration": {
+  "indy_20160622_01": "identical",
+  "indy_20160630_01": "identical",
+  "indy_20170131_02": "identical"
+ },
+ "regenerated_copy_evaluated": false,
+ "no_record": null,
+ "sessions": {
+  "indy_20160622_01": {
+   "r2": 0.8172504593449341,
+   "p_avg_uW": 9.742822640761585,
+   "e_bin_nJ": 38.971290563046345
+  },
+  "indy_20160630_01": {
+   "r2": 0.6867692821408212,
+   "p_avg_uW": 7.99627938298674,
+   "e_bin_nJ": 31.98511753194696
+  },
+  "indy_20170131_02": {
+   "r2": 0.7842983325249705,
+   "p_avg_uW": 8.142911977365172,
+   "e_bin_nJ": 32.57164790946069
+  }
+ },
+ "challenge_commit": "v1.0-8-g281e432"
+}

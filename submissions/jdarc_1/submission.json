@@ -1,0 +1,58 @@
+{
+ "team": "J.d'Arc",
+ "members": [
+  "Bo Chen"
+ ],
+ "contact": "b0chen@connect.hku.hk",
+ "design": "GamAM-MLP (Delta-Event PoT3)",
+ "category": "fixed 3-bit power-of-two MLP trunk, clock-gated FF config, no SRAM",
+ "rtl": [
+  "rtl/neat_clkgate.v",
+  "rtl/neat_decoder.v"
+ ],
+ "clock_period_ns": 200,
+ "utilisation_pct": 20,
+ "sessions": {
+  "indy_20160622_01": {
+   "affine": {
+    "x": [
+     0.0001355304856,
+     0.0
+    ],
+    "y": [
+     5.350655664e-05,
+     0.0
+    ]
+   }
+  },
+  "indy_20160630_01": {
+   "affine": {
+    "x": [
+     0.0001039617656,
+     0.0
+    ],
+    "y": [
+     7.260702701e-05,
+     0.0
+    ]
+   }
+  },
+  "indy_20170131_02": {
+   "affine": {
+    "x": [
+     0.0001144733573,
+     0.0
+    ],
+    "y": [
+     0.0001080894825,
+     0.0
+    ]
+   }
+  }
+ },
+ "pipeline": {
+  "train": "pipeline/run_pipeline.sh train {data_dir}",
+  "generate": "pipeline/run_pipeline.sh generate {session}"
+ },
+ "notes": "Offline single-thread CPU training takes ~5 min."
+}

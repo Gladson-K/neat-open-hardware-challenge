@@ -13,8 +13,8 @@ No. You take part by sending a submission. There is no deadline.
 No. The flow ends at the layout and its timing analysis. The accuracy and the power come from simulation.
 
 **How good is the starter design?**
-It reaches R² 0.408 at 0.59 µW. The record is 0.726. The starter design uses 6 % of the power limit, so there is
-room to grow.
+It reaches R² 0.408 at 0.59 µW. The baseline, the first record, reaches 0.726. The starter design uses 6 % of the
+power limit, so there is room to grow.
 
 **Do I need a GPU?**
 No. All three of our designs train on the CPU: the starter design in 20 seconds, the alternative baseline in about
@@ -101,12 +101,12 @@ else sees them.
 ## The evaluation
 
 **What happens after I submit, and how long until I get a result?**
-We process submissions in the order in which they arrive. First we check the files of your repository. If something
-is missing, we tell you as soon as possible. Otherwise we confirm and add your submission to the list on the
+We process submissions in the order in which they arrive. First we check the files of your repository. If something is
+missing, we tell you as soon as possible. Otherwise we confirm and add your submission to the queue on the
 [leaderboard page](LEADERBOARD.md), which shows who is before you. One evaluation takes from half an hour for a small
-design to about 17 hours for one like the baseline. When yours is done, we publish its report in `submissions/` and
-write to you. We aim to confirm within a few working days and to finish within two weeks of your e-mail. This is a
-best effort, not a promise: when many teams submit at once, it takes longer.
+design to about 17 hours for one like the baseline. When yours is done, we review the result, publish it with its report
+in `submissions/` and write to you. We aim to confirm within a few working days and to finish within two weeks of your
+e-mail. This is a best effort, not a promise: when many teams submit at once, it takes longer.
 
 **My score at home differs from yours. Why?**
 We train your network again on our computer, and the result of that run counts. A pipeline with fixed seeds gives
@@ -149,6 +149,21 @@ Training on a GPU is allowed. We run your pipeline as you wrote it, on our GPU, 
 network than yours, as another seed would, unless you have the same GPU model. That matters only when you chose
 your seed by its test score. Many small networks train on the CPU in minutes: all three of our designs do. Our
 computer has an Intel Core Ultra 9 285K, an NVIDIA GeForce RTX 4060 Ti with 8 GB and Ubuntu 24.04.
+
+**May I use other versions of LibreLane or of the other tools?**
+Use the versions of [`env/SETUP.md`](env/SETUP.md): LibreLane 3.0.16 and the tools that Nix fetches with it. Our numbers
+come from these versions, and they are the official ones. Another version builds another layout, with other buffers,
+another clock tree and other repairs of the hold timing. One team measured its design with newer versions, and its power
+differed from ours by 1.3 %. Ready-made tool collections, such as the IIC-OSIC-TOOLS container, often carry newer
+versions. The file `harden.json` of a run lists the versions that it used.
+
+With a newer LibreLane, `flow/harden.sh` may even reject every layout, with the message "the resolved configuration
+differs from the written one". This comes from a check of ours. `harden.sh` writes the configuration of the run, and
+LibreLane writes down the configuration that it really used, in `resolved.json`. The check compares the two, setting by
+setting, and rejects the run when one differs. A new version of LibreLane can rename or drop a setting, and a setting of
+ours could then be lost without anyone noticing. The check makes sure that every layout comes from the same flow. A
+development version of LibreLane 3.1 no longer writes `DRT_THREADS`, the number of threads of the router, into
+`resolved.json`. So the check rejects the run, even when the layout itself is fine.
 
 **Can I see exactly what you will run?**
 Yes. `evaluate/regenerate.sh` and `evaluate/evaluate.sh` are what we run, and
