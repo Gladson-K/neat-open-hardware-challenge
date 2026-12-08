@@ -1,0 +1,47 @@
+{
+ "id": "masiha_3",
+ "team": "MASIHA",
+ "members": [],
+ "repository": "https://github.com/aminyld/MASIHA",
+ "commit": "0829bdd2f2ba544d4d19cb6a7d2c856648a9ce3d",
+ "folder": "submissions/masiha_3",
+ "organisers": false,
+ "baseline": false,
+ "received": "2026-12-07T00:34:00Z",
+ "evaluated": "2026-12-07",
+ "design": "hybrid: filter-bank network with a dead-band on a lean circuit + 2 sparse SNNs",
+ "clock_period_ns": 200,
+ "score_r2_mean": 0.7625060633913243,
+ "p_avg_uW_mean": 5.1963166912597325,
+ "cells": 243892,
+ "cell_area_um2": 2246420,
+ "die_area_um2": 7878430,
+ "utilisation_pct": 20,
+ "eligible": true,
+ "problems": [],
+ "regeneration": {
+  "indy_20160622_01": "identical",
+  "indy_20160630_01": "identical",
+  "indy_20170131_02": "identical"
+ },
+ "regenerated_copy_evaluated": false,
+ "no_record": null,
+ "sessions": {
+  "indy_20160622_01": {
+   "r2": 0.8179647230064475,
+   "p_avg_uW": 5.959013945865203,
+   "e_bin_nJ": 23.836055783460807
+  },
+  "indy_20160630_01": {
+   "r2": 0.6862173657959072,
+   "p_avg_uW": 4.765878158152409,
+   "e_bin_nJ": 19.06351263260964
+  },
+  "indy_20170131_02": {
+   "r2": 0.783336101371618,
+   "p_avg_uW": 4.864057969761586,
+   "e_bin_nJ": 19.456231879046342
+  }
+ },
+ "challenge_commit": "v1.0-8-g281e432"
+}
