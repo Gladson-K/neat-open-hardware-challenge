@@ -1,0 +1,23 @@
+{
+  "name": "NEAT Open Hardware Challenge",
+  "slug": "neat-open-hardware-challenge",
+  "repo": "https://github.com/Gladson-K/neat-open-hardware-challenge",
+  "tagline": "10 microwatt brain-signal decoder challenge",
+  "description": "Open-source Verilog decoder challenge with evaluation and scoring tooling.",
+  "version": "0.1.0",
+  "stack": [
+    "Verilog",
+    "Python",
+    "Hardware"
+  ],
+  "safety": "Hardware challenge; no fabricated or medically validated device.",
+  "checks": [
+    "python -m pytest -q",
+    "docker compose config"
+  ],
+  "links": {
+    "Repository": "https://github.com/Gladson-K/neat-open-hardware-challenge",
+    "README": "https://github.com/Gladson-K/neat-open-hardware-challenge#readme"
+  },
+  "footer": "Read-only local console \u00b7 synthetic/demo data only"
+}
