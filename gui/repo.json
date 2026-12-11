@@ -19,5 +19,14 @@
     "Repository": "https://github.com/Gladson-K/neat-open-hardware-challenge",
     "README": "https://github.com/Gladson-K/neat-open-hardware-challenge#readme"
   },
-  "footer": "Read-only local console \u00b7 synthetic/demo data only"
+  "footer": "Read-only local console · synthetic/demo data only",
+  "domain": "Embedded & Edge",
+  "accent": "#7dd3c7",
+  "use_cases": [
+    "Explore low-power neural decoding constraints.",
+    "Prototype algorithms for implant-class power budgets.",
+    "Contribute improvements back through fork/upstream workflow."
+  ],
+  "quick_start": "git clone https://github.com/Gladson-K/neat-open-hardware-challenge.git",
+  "models": []
 }
